@@ -159,3 +159,26 @@ html[data-mode="mobile"] #bottom{display:grid;grid-template-columns:repeat(4,1fr
   height:var(--bottom);background:#111214;border-top:2px solid var(--red);z-index:10;padding-bottom:env(safe-area-inset-bottom)}
 #bottom button{background:none;border:0;color:var(--text);font-size:.85em;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
 #bottom button span{font-size:1.25em;line-height:1}
+/* ---------- campaign tracking ---------- */
+table.tracked td.tk,table.tracked th.tk{width:34px;text-align:center;padding-left:6px;padding-right:0}
+table.tracked td.tk input{width:20px;height:20px;accent-color:var(--red)}
+table.tracked tr.done td:not(.tk){opacity:.5}
+.badge{display:inline-block;padding:1px 8px;border-radius:999px;border:1px solid var(--line);background:var(--panel2);font-size:.85em;white-space:nowrap}
+.badge.ok{border-color:var(--green);color:var(--green)}
+.badge.late{border-color:var(--amber);color:var(--amber)}
+.warn-k{color:var(--amber)}
+.mini{min-height:36px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:var(--panel2)}
+.branch{border:1px solid var(--line);border-radius:10px;padding:4px 12px 8px;margin:12px 0}
+.branch.on{border-color:var(--gold)}
+.branch .bh{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 0}
+details.branch.off{opacity:.7}
+details.branch.off summary{cursor:pointer;padding:8px 0;color:var(--muted)}
+.trk{padding:8px 0;border-top:1px solid var(--line)}
+.trk:first-of-type{border-top:0}
+.trk .tt{margin-bottom:6px}
+.trk small{display:block;margin-top:4px}
+.gh{margin:18px 0 8px}
+details.refgrp summary{cursor:pointer;list-style:none}
+details.refgrp summary::-webkit-details-marker{display:none}
+details.refgrp summary .gh::before{content:"▶ ";font-size:.8em}
+details.refgrp[open] summary .gh::before{content:"▼ "}

@@ -1,6 +1,6 @@
 # HOI4 Guides
 
-## USSR 1936 Campaign Companion — v1.1.2 (Hearts of Iron IV patch 1.20.1)
+## USSR 1936 Campaign Companion — v1.2.0 (Hearts of Iron IV patch 1.20.1)
 
 An offline, single-file reference app for a Soviet Union 1936 → world-conquest campaign: Stalin, historical focus path, Mass Assault, Regular difficulty, Ironman.
 
@@ -13,9 +13,10 @@ An offline, single-file reference app for a Soviet Union 1936 → world-conquest
 - **Focus Order** with focus lengths and dates through 1948, a **Research Plan**, and **Key Decisions** with a *Why?* explanation for each choice.
 - **Phases 1–6**, **Spanish Civil War**, **Templates**, a drill-down **Template Library** (situation → template → detail), **Construction & Production**, **Officer Corps**, **Defensive Line**, **Air & Intel**, **Navy Plan**, **Mass Assault**, **Soviet Game Knowledge**, **Achievements**, **Warnings** and **Sources**.
 - Paranoia helper, full-text search, and two layouts: desktop half-screen (about 1440 × 1280, half of a 27" portrait monitor) and mobile.
+- **Campaign tracking:** tick focuses, phase actions, achievements and navy milestones as well as steps. The Now card then shows the next unticked focus and how far you are ahead of or behind the plan, plus any timing-critical item you missed. Pick Allies first or Asia first once and the other plan folds away. Trackers count down the Forge Reports cooldown and count propaganda campaigns. The **Campaign Log** lists everything you ticked with its in-game date against the planned date.
 - Progress, in-game date and view mode are saved in the browser's local storage on each device.
 
-**Keyboard:** `/` search · `h` home · `n` now · `s` step-by-step · `f` focus order · `[` `]` previous / next month · `Esc` back.
+**Keyboard:** `/` search · `h` home · `n` now · `s` step-by-step · `f` focus order · `d` decisions · `p` current phase · `a` achievements · `l` campaign log · `[` `]` previous / next month · `Esc` back.
 
 ### Repository layout
 

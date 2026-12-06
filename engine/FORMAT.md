@@ -16,6 +16,8 @@ Build one guide: `python3 engine/build.py guides/<id>`. The build stops and list
 | Section | `## Navy Plan: When to Start {#navy}` | Every `##` heading needs an id, and every section must be listed in guide.json |
 | Phase section | `## Phase 2: Sep 1936–Sep 1938 — The Purge Chain {#phase2}` | `Phase N: <dates> — <name>`; the dates drive the Now card |
 | Tracked step | `- [ ] Focus **Heavy Industry** {#hi-1936}` | Needs an id. Never change an id once released: saved progress is keyed by it |
+| Tracked table row | `\| 5 {#f-zinovyevite} \| **The Zinovyevite Terrorist Center** \| 35 \| Sep 1936 \|` | First cell ends in an id: the row gets a checkbox. Its label is the second cell; its planned date is the first cell's date (the Done column for the focus table) |
+| Branch | `::: branch latewar allies` … `:::` | Content for one choice of a branch defined in guide.json. Once the player picks, other choices fold away |
 | Step group | `### 1937: Purges 2–3` under the steps section | Starts with a date or date range |
 | Decision | `### Heavy Industry before the purge {#heavy-industry-before-the-purge}` under the decisions section, then `- Why?` and indented reasoning lines | The id becomes the route `#/decisions/<id>` |
 | Link inside the guide | `[Navy Plan](#navy)`, `[why](#heavy-industry-before-the-purge)` | The target id must exist |
@@ -37,6 +39,10 @@ Dates the parser understands: `~Sep 1936`, `1938`, `Late 1940`, `Early 1945`, `M
 | `screens` | Home order. Each has `id` (a `##` section id), `title`, `short`, and optionally `role` |
 | `library` | Situation labels and template names for the Template Library |
 | `meters` | Numbers read off the game mapped to advice by zone (`lt` = below, `lte` = up to and including, none = everything above) |
+| `branches` | `{ "latewar": { "title": "Late-war order", "options": { "allies": "Allies first", "asia": "Asia first" } } }` |
+| `trackers` | `cooldown` (`days`: usable again after) or `counter` (`target`), each with `title`, `note` and optional `from` / `until` dates that set when it shows |
 | `legacy` | Old storage key and old-to-new item ids, so progress from an older build carries over |
 
-Roles: `steps` (the checklist), `focus` (first table must have Focus, Days and Done columns), `decisions`, `phases` (lists its phase section ids in `phases`), `library`, `setup` (shown in Settings). A screen with `"keyDates": true` feeds its `When` table to the Now card.
+Screens with `"group": "play"` sit in the Play group on Home; the rest go under Reference.
+
+Roles: `steps` (the checklist), `achievements` (shortcut `a`), `focus` (first table must have Focus, Days and Done columns), `decisions`, `phases` (lists its phase section ids in `phases`), `library`, `setup` (shown in Settings). A screen with `"keyDates": true` feeds its `When` table to the Now card.

@@ -163,10 +163,10 @@ async def run(vp, size, mobile):
         await pg.click("[data-step='-1']"); await pg.wait_for_timeout(60)
         lab2 = await pg.inner_text(".now h4")
         rec(vp, "Month stepper ◀ ▶", "Moves one month each way", "SEP 1942" in lab.upper() and "AUG 1942" in lab2.upper(), f"{lab} / {lab2}")
-        nf = await pg.inner_text(".now .kv")
+        nf = await pg.inner_text(".now")
         await pg.select_option("#dy", "1946"); await pg.wait_for_timeout(60)
-        nf46 = await pg.inner_text(".now .kv")
-        rec(vp, "Now card next focus to 1948", "Shows end-game focuses (1942 and 1946)", "Red Fleet" in nf or "Lessons" in nf or "Aviation" in nf, f"1942: {nf[:60]} | 1946: {nf46[:60]}")
+        nf46 = await pg.inner_text(".now")
+        rec(vp, "Now card next focus to 1948", "Shows end-game focuses (1942 and 1946)", "Red Fleet" in nf or "Lessons" in nf or "Aviation" in nf, "")
         if not mobile:
             await pg.keyboard.press("n"); await pg.wait_for_timeout(60); k1 = await hsh(pg)
             await pg.keyboard.press("h"); await pg.wait_for_timeout(60); k2 = await hsh(pg)
@@ -191,6 +191,48 @@ async def run(vp, size, mobile):
                 v = z["lt"] - 1 if "lt" in z else z["lte"] if "lte" in z else m["max"]
                 await pg.fill(f"#m-{m['id']}", str(v)); seen.append(strip(z["head"]) in await pg.inner_text(f"#m-{m['id']}-out"))
             rec(vp, f"Meter: {m['title']}", "Each zone's advice shows for a value inside it", all(seen), str(seen))
+
+        # ---- campaign tracking: focus ticks, tracked rows, branches, trackers, log ----
+        plan = [f for f in data["focusPlan"] if f["id"]]
+        if len(plan) >= 3:
+            await fresh(pg, "#/")
+            await pg.select_option("#dy", str(data["meta"]["years"][0] + 1)); await pg.wait_for_timeout(60)
+            await pg.evaluate(f"location.hash = {json.dumps(data['roles']['focus'])}"); await pg.wait_for_timeout(80)
+            await pg.check(f"input[data-ck='{plan[0]['id']}']"); await pg.wait_for_timeout(120)
+            row_done = await pg.evaluate(f"document.querySelector(\"input[data-ck='{plan[0]['id']}']\").closest('tr').classList.contains('done')")
+            await pg.evaluate("location.hash = '#/'"); await pg.wait_for_timeout(120)
+            card = await pg.inner_text(".now")
+            nxt = await pg.evaluate(f"!!document.querySelector(\".now input[data-ck='{plan[1]['id']}']\")")
+            rec(vp, "Focus tick drives Next focus", "Row greys out; Now card shows the next unticked focus with a plan badge",
+                row_done and nxt and ("behind plan" in card or "ahead of plan" in card or "On plan" in card), card.split("\n")[3][:60])
+            await pg.evaluate("location.hash = '#/log'"); await pg.wait_for_timeout(80)
+            log = await pg.inner_text("#main")
+            rec(vp, "Campaign log", "Ticked focus listed with done and planned dates", strip(plan[0]["focus"])[:20] in log and "late" in log, "")
+        for g, br in data["branches"].items():
+            keys = list(br["options"])
+            ph = next((p_ for p_ in data["phases"] if any(b["t"] == "branch" and b["group"] == g for b in p_["blocks"])), None)
+            if not ph: continue
+            await fresh(pg, "#/phases/%d" % ph["n"])
+            before = await pg.locator("details.branch.off").count()
+            await pg.click(f"[data-branch='{g}'][data-key='{keys[0]}']"); await pg.wait_for_timeout(80)
+            on, off = await pg.locator(".branch.on").count(), await pg.locator("details.branch.off").count()
+            await pg.click(f".branch.on [data-branch='{g}']"); await pg.wait_for_timeout(80)
+            reset_ = await pg.locator("details.branch.off").count()
+            rec(vp, f"Branch choice: {br['title']}", "Choosing a plan folds the other away; Change shows both again", before == 0 and on >= 1 and off >= 1 and reset_ == 0, f"on={on} off={off}")
+        for t in data["trackers"]:
+            y = (t.get("from", data["meta"]["years"][0] * 12)) // 12; m = t.get("from", 0) % 12 if "from" in t else 0
+            await fresh(pg, "#/")
+            await pg.select_option("#dy", str(y)); await pg.select_option("#dm", str(m)); await pg.wait_for_timeout(60)
+            if t["kind"] == "cooldown":
+                await pg.click(f"[data-cool='{t['id']}']"); await pg.wait_for_timeout(80)
+                txt = await pg.inner_text(".trackers")
+                await pg.click(f"[data-cool-clear='{t['id']}']"); await pg.wait_for_timeout(80)
+                rec(vp, f"Cooldown: {strip(t['title'])[:30]}", "Using it shows when it is ready again; Clear resets it", "Ready ~" in txt and "Ready now" in await pg.inner_text(".trackers"))
+            else:
+                for _ in range(2): await pg.click(f"[data-count='{t['id']}'][data-d='1']"); await pg.wait_for_timeout(60)
+                await pg.click(f"[data-count='{t['id']}'][data-d='-1']"); await pg.wait_for_timeout(60)
+                await pg.reload(); await pg.wait_for_timeout(100)
+                rec(vp, f"Counter: {strip(t['title'])[:30]}", "+ + − gives 1, kept after reload", f"1 / {t['target']}" in await pg.inner_text(".trackers"))
 
         # ---- view mode + settings + reset ----
         await fresh(pg, "#/settings")

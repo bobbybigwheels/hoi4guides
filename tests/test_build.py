@@ -59,6 +59,20 @@ class Validation(unittest.TestCase):
     def test_unknown_link(self):
         self.assertIn("unknown id '#no-such-id'", self.broken(lambda s: s.replace("(#focus)", "(#no-such-id)", 1)))
 
+    def test_unknown_branch(self):
+        self.assertIn("names a branch that guide.json does not define", self.broken(lambda s: s.replace("::: branch latewar asia", "::: branch latewar moon", 1)))
+
+    def test_unclosed_branch(self):
+        self.assertIn("has no closing", self.broken(lambda s: s[:s.rindex(":::")] + s[s.rindex(":::") + 3:]))
+
+    def test_tracked_rows(self):
+        data = build.Guide(ROOT / "guides" / "ussr").build()
+        focus = next(sc for sc in data["sections"] if sc.get("kind") == "focus")
+        table = next(b for b in focus["blocks"] if b["t"] == "table")
+        self.assertTrue(all(table["ids"]), "every focus row is tickable")
+        self.assertTrue(all(f["id"] for f in data["focusPlan"]))
+        self.assertIn(table["ids"][0], data["plan"])
+
     def test_date_outside_years(self):
         self.assertIn("outside the guide's years", self.broken(lambda s: s.replace("| 1946 | Pacific fleet", "| 1952 | Pacific fleet", 1)))
 
