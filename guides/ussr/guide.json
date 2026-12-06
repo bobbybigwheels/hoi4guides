@@ -1,0 +1,388 @@
+{
+ "id": "ussr",
+ "title": "USSR 1936 Campaign Companion",
+ "shortTitle": "USSR 1936 Companion",
+ "subtitle": "Stalin · historical path · Mass Assault · Regular · Ironman",
+ "version": "v1.1.2",
+ "patch": "1.20.1",
+ "built": "2026-12-06",
+ "years": [
+  1936,
+  1948
+ ],
+ "output": "index.html",
+ "screens": [
+  {
+   "id": "steps",
+   "role": "steps",
+   "title": "Step-by-Step",
+   "short": "Full playthrough checklist"
+  },
+  {
+   "id": "quickref",
+   "title": "Quick Reference",
+   "short": "PP order, paranoia, templates, key dates",
+   "keyDates": true
+  },
+  {
+   "id": "focus",
+   "role": "focus",
+   "title": "Focus Order",
+   "short": "Every focus with days and dates"
+  },
+  {
+   "id": "research",
+   "title": "Research Plan",
+   "short": "What to research each year, and what to skip"
+  },
+  {
+   "id": "decisions",
+   "role": "decisions",
+   "title": "Key Decisions",
+   "short": "Tap Why? for the reasoning"
+  },
+  {
+   "id": "phases",
+   "role": "phases",
+   "title": "Phases 1–6",
+   "short": "Dated action tables, 1936–1948",
+   "phases": [
+    "phase1",
+    "phase2",
+    "phase3",
+    "phase4",
+    "phase5",
+    "phase6"
+   ]
+  },
+  {
+   "id": "scw",
+   "title": "Spanish Civil War",
+   "short": "Volunteers playbook, Jul 1936–1939"
+  },
+  {
+   "id": "templates",
+   "title": "Templates",
+   "short": "Core templates and upgrade timing"
+  },
+  {
+   "id": "library",
+   "role": "library",
+   "title": "Template Library",
+   "short": "Pick a situation, then a template"
+  },
+  {
+   "id": "construction",
+   "title": "Construction & Production",
+   "short": "What to build when; factory split"
+  },
+  {
+   "id": "officers",
+   "title": "Officer Corps",
+   "short": "High command, generals, theorists"
+  },
+  {
+   "id": "defense",
+   "title": "Defensive Line",
+   "short": "Stalin Line forts, sectors, supply"
+  },
+  {
+   "id": "air",
+   "title": "Air & Intel",
+   "short": "Plane designs, air focuses, NKVD"
+  },
+  {
+   "id": "navy",
+   "title": "Navy Plan",
+   "short": "When to start, focuses, ratios, deadlines"
+  },
+  {
+   "id": "massassault",
+   "title": "Mass Assault",
+   "short": "Doctrine milestones and subdoctrine picks"
+  },
+  {
+   "id": "knowledge",
+   "title": "Soviet Game Knowledge",
+   "short": "Spirits, paranoia, advisors, focus effects"
+  },
+  {
+   "id": "achievements",
+   "title": "Achievements",
+   "short": "Easy and medium achievements by date"
+  },
+  {
+   "id": "warnings",
+   "title": "Warnings",
+   "short": "Common mistakes and triggers"
+  },
+  {
+   "id": "sources",
+   "title": "Sources",
+   "short": "Where the facts come from"
+  },
+  {
+   "id": "setup",
+   "role": "setup",
+   "title": "Setup & patch notes",
+   "short": "Shown in Settings"
+  }
+ ],
+ "library": {
+  "core": "templates",
+  "noteTitle": "Mass Assault width adjustment",
+  "notePrefix": "Mass Assault adjustments",
+  "situations": [
+   {
+    "match": "Cheap defensive line",
+    "label": "Cheap defensive line",
+    "template": "Line holder",
+    "links": [
+     [
+      "Defensive Line",
+      "#defense"
+     ]
+    ]
+   },
+   {
+    "match": "Main line",
+    "label": "Main line",
+    "template": "Space marine",
+    "links": [
+     [
+      "Why space marines: 1934 Heavy tank",
+      "#1934-heavy-tank-in-1936"
+     ],
+     [
+      "Core templates",
+      "#templates"
+     ]
+    ]
+   },
+   {
+    "match": "Tank breakthrough",
+    "label": "Tank breakthrough",
+    "template": "Breakthrough",
+    "links": [
+     [
+      "Mass Assault armor picks",
+      "#massassault"
+     ]
+    ]
+   },
+   {
+    "match": "Exploitation",
+    "label": "Exploitation",
+    "template": "Pursuit group",
+    "links": []
+   },
+   {
+    "match": "Late heavy breakthrough",
+    "label": "Late heavy breakthrough",
+    "template": "Heavy breakthrough",
+    "links": []
+   },
+   {
+    "match": "Urban assault",
+    "label": "Urban assault",
+    "template": "Urban assault",
+    "links": []
+   },
+   {
+    "match": "Mountains",
+    "label": "Mountains",
+    "template": "Mountaineer",
+    "links": []
+   },
+   {
+    "match": "Winter",
+    "label": "Winter / Arctic",
+    "template": "Winter infantry",
+    "links": [
+     [
+      "Officer corps: Winter Specialist",
+      "#officers"
+     ]
+    ]
+   },
+   {
+    "match": "Marsh",
+    "label": "Marsh",
+    "template": "Marsh infantry",
+    "links": [
+     [
+      "Defensive Line: Pripyat",
+      "#defense"
+     ]
+    ]
+   },
+   {
+    "match": "Desert",
+    "label": "Desert",
+    "template": "Desert motorized",
+    "links": []
+   },
+   {
+    "match": "Jungle",
+    "label": "Jungle",
+    "template": "Jungle infantry",
+    "links": []
+   },
+   {
+    "match": "Naval invasion",
+    "label": "Naval invasion",
+    "template": "Marine",
+    "links": [
+     [
+      "Navy Plan",
+      "#navy"
+     ]
+    ]
+   },
+   {
+    "match": "Airborne",
+    "label": "Airborne",
+    "template": "Paratrooper",
+    "links": []
+   },
+   {
+    "match": "Far East",
+    "label": "Quiet fronts",
+    "template": "Screen",
+    "links": []
+   },
+   {
+    "match": "Garrison",
+    "label": "Garrison",
+    "template": "Garrison",
+    "links": []
+   }
+  ],
+  "extra": [
+   {
+    "heading": "low-supply-strike-group",
+    "label": "Late-game low-supply strike group",
+    "template": "Low-supply strike group",
+    "links": [
+     [
+      "Mass Assault supply bonuses",
+      "#massassault"
+     ]
+    ]
+   }
+  ]
+ },
+ "meters": [
+  {
+   "id": "paranoia",
+   "title": "Paranoia helper",
+   "label": "Current paranoia",
+   "min": 0,
+   "max": 100,
+   "empty": "Enter a value from 0 to 100.",
+   "zones": [
+    {
+     "lt": 20,
+     "cls": "safe",
+     "head": "Under 25: safe, no purges.",
+     "tip": "Keep 25 PP banked for the next [Forge Satisfactory Production Reports](#forge-reports-before-paranoia-hits-25)."
+    },
+    {
+     "lt": 25,
+     "cls": "safe",
+     "head": "Under 25: safe, but close.",
+     "tip": "Forge Reports recommended now (25 PP, −20 paranoia) if it's off cooldown: [Forge Satisfactory Production Reports](#forge-reports-before-paranoia-hits-25)."
+    },
+    {
+     "lte": 75,
+     "cls": "mid",
+     "head": "25–75: random purges possible.",
+     "tip": "Forge Reports recommended now if off cooldown. Secure the Administration and The Workers' Dictatorship also lower paranoia."
+    },
+    {
+     "cls": "high",
+     "head": "Over 75: Great Purges possible.",
+     "tip": "Forge Reports recommended now if off cooldown, and take any paranoia-lowering focus available."
+    }
+   ],
+   "notes": [
+    {
+     "before": "Apr 1936",
+     "text": "Paranoia starts with the event around 3 Apr 1936."
+    },
+    {
+     "from": "Mar 1938",
+     "text": "On plan, The Bloc of Rights and Trotskyites removed paranoia (~Mar 1938)."
+    }
+   ]
+  }
+ ],
+ "legacy": {
+  "key": "ussr1936-companion",
+  "meters": {
+   "paranoia": "paranoia"
+  },
+  "ids": {
+   "y0-0": "pause-on-1-jan-focus-heavy",
+   "y0-1": "research-basic-machine-tools",
+   "y0-2": "all-construction-on-civilian",
+   "y0-3": "hire-voznesensky-construction",
+   "y0-4": "focus-the-path-of-marxism",
+   "y0-5": "april-paranoia-starts-forge",
+   "y0-6": "july-spanish-civil-war-send-3-5",
+   "y0-7": "sep-the-zinovyevite-terrorist",
+   "y1-0": "finish-wait-1-with-the",
+   "y1-1": "feb-the-anti-soviet-trotskyist",
+   "y1-2": "keep-paranoia-under-25-partial",
+   "y1-3": "jul-fill-wait-2-with-finish-the",
+   "y1-4": "pick-chief-of-army-and-chief-of",
+   "y2-0": "jan-the-bloc-of-rights-and",
+   "y2-1": "focus-national-specialists",
+   "y2-2": "hire-stalingrad-tractor-factory",
+   "y2-3": "switch-construction-to-military",
+   "y2-4": "research-the-1934-heavy-tank-and",
+   "y2-5": "win-the-lake-khasan-border",
+   "y3-0": "focus-shift-to-armaments",
+   "y3-1": "focus-strengthen-the",
+   "y3-2": "focus-military-reorganization",
+   "y3-3": "accept-molotov-ribbentrop-when",
+   "y3-4": "win-khalkhin-gol-bring-the",
+   "y3-5": "baltic-ultimatums-they-cede",
+   "y3-6": "war-economy-as-soon-as-allowed",
+   "y4-0": "focus-found-the-pcdi-military",
+   "y4-1": "focus-pc-of-mechanical",
+   "y4-2": "focus-leningrad-polytechnical",
+   "y4-3": "focus-transpolar-flights-expand",
+   "y4-4": "forts-on-top-of-the-stalin-line",
+   "y4-5": "extensive-conscription-upgrade",
+   "y4-6": "freeze-templates-two-months",
+   "y4-7": "everyone-dug-in-on-hold-tank",
+   "y5-0": "barbarossa-hold-all-fighters",
+   "y5-1": "focus-desperate-measures-on-day",
+   "y5-2": "focus-development-of-tankograd",
+   "y5-3": "focus-foster-flying-clubs-expand",
+   "y5-4": "wait-out-mud-attack-in-winter-or",
+   "y5-5": "aug-1942-expand-the-red-fleet",
+   "y5-6": "focus-smersh-barrier-troops-keep",
+   "y5-7": "1943-pc-of-the-ussr-navy",
+   "y5-8": "pockets-baltic-romania-central",
+   "y5-9": "race-the-allies-to-berlin-puppet",
+   "y6-0": "focus-the-comintern-policy-of",
+   "y6-1": "choose-allies-first-or-asia",
+   "y6-2": "focus-reinforce-southern-naval",
+   "y6-3": "france-italy-take-rome-iberia",
+   "y6-4": "focus-advanced-maneuvers-naval",
+   "y6-5": "invade-the-uk-mid-1945",
+   "y6-6": "focus-found-the-comecon-then",
+   "y6-7": "focus-the-threat-from-the-land",
+   "y6-8": "found-the-warsaw-pact-invade-the",
+   "y6-9": "soviet-atomic-bomb-project-when",
+   "y6-10": "reach-1948",
+   "defense-7-0": "line-supply-hubs-behind-each-main",
+   "defense-7-1": "line-railways-upgraded-to-level-2-3",
+   "defense-7-2": "line-motorized-supply-on-hubs-at-the",
+   "defense-7-3": "line-infrastructure-upgrades-in",
+   "defense-7-4": "line-railway-guns-and-trains-in"
+  }
+ }
+}

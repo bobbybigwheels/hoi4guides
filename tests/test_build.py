@@ -1,0 +1,67 @@
+"""Fast checks for engine/build.py. Run: python3 -m unittest discover tests"""
+import json, pathlib, shutil, sys, tempfile, unittest
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "engine"))
+import build  # noqa: E402
+
+GUIDES = sorted(p.parent for p in (ROOT / "guides").glob("*/guide.json"))
+
+
+class ParseRange(unittest.TestCase):
+    def test_ranges(self):
+        y = lambda yr, m: yr * 12 + m
+        cases = {"~Sep 1936": [y(1936, 8)] * 2, "1938": [y(1938, 0), y(1938, 11)], "Late 1940": [y(1940, 8), y(1940, 11)],
+                 "Early 1945": [y(1945, 0), y(1945, 3)], "Jun 1941 – 1943": [y(1941, 5), y(1943, 11)],
+                 "Aug–Sep 1939": [y(1939, 7), y(1939, 8)], "Every 180 days": None}
+        for text, want in cases.items():
+            self.assertEqual(build.parse_range(text), want, text)
+
+
+class EveryGuide(unittest.TestCase):
+    def test_builds_cleanly(self):
+        self.assertTrue(GUIDES, "no guides found")
+        for folder in GUIDES:
+            with self.subTest(guide=folder.name):
+                g = build.Guide(folder)
+                data = g.build()
+                self.assertEqual(g.errors, [])
+                ids = [i["id"] for grp in data["checklist"] for i in grp["items"]]
+                self.assertEqual(len(ids), len(set(ids)))
+                page = build.render(data)
+                self.assertLess(len(page.encode()), build.SIZE_BUDGET)
+                for old, new in data["meta"].get("legacy", {}).get("ids", {}).items():
+                    self.assertIn(new, g.ids, f"legacy id {old} maps to missing id {new}")
+
+    def test_build_is_deterministic(self):
+        for folder in GUIDES:
+            with self.subTest(guide=folder.name):
+                self.assertEqual(build.render(build.Guide(folder).build()), build.render(build.Guide(folder).build()))
+
+
+class Validation(unittest.TestCase):
+    def broken(self, edit):
+        tmp = pathlib.Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, tmp)
+        shutil.copytree(ROOT / "guides" / "ussr", tmp / "g")
+        md = tmp / "g" / "guide.md"
+        md.write_text(edit(md.read_text(encoding="utf-8")), encoding="utf-8")
+        g = build.Guide(tmp / "g")
+        g.build()
+        return " | ".join(g.errors)
+
+    def test_missing_item_id(self):
+        self.assertIn("has no {#id}", self.broken(lambda s: s.replace(" {#pause-on-1-jan-focus-heavy}", "", 1)))
+
+    def test_duplicate_id(self):
+        self.assertIn("duplicate id", self.broken(lambda s: s.replace("{#research-basic-machine-tools}", "{#pause-on-1-jan-focus-heavy}", 1)))
+
+    def test_unknown_link(self):
+        self.assertIn("unknown id '#no-such-id'", self.broken(lambda s: s.replace("(#focus)", "(#no-such-id)", 1)))
+
+    def test_date_outside_years(self):
+        self.assertIn("outside the guide's years", self.broken(lambda s: s.replace("| 1946 | Pacific fleet", "| 1952 | Pacific fleet", 1)))
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -1,6 +1,6 @@
 # HOI4 Guides
 
-## USSR 1936 Campaign Companion — v1.1.1 (Hearts of Iron IV patch 1.20.1)
+## USSR 1936 Campaign Companion — v1.1.2 (Hearts of Iron IV patch 1.20.1)
 
 An offline, single-file reference app for a Soviet Union 1936 → world-conquest campaign: Stalin, historical focus path, Mass Assault, Regular difficulty, Ironman.
 
@@ -19,32 +19,38 @@ An offline, single-file reference app for a Soviet Union 1936 → world-conquest
 
 ### Repository layout
 
+One shared engine builds each guide on its own into a single offline HTML file. The engine contains no country-specific code.
+
 | Path | What it is |
 | --- | --- |
-| `index.html` | The built app (single self-contained file) |
-| `source/guide.md` | The guide content, exported as Markdown |
-| `source/app_template.html` | The app shell: layout, styles and all app logic |
-| `source/build.py` | Turns the guide into the app's data object and writes the app |
+| `index.html` | The built USSR app (single self-contained file) |
+| `guides/ussr/guide.md` | The USSR guide content, edited directly in the repo |
+| `guides/ussr/guide.json` | Title, versions, years, screens in Home order, trackers such as the paranoia helper |
+| `engine/build.py` | Builds one guide and checks every id, link and date (stdlib only) |
+| `engine/app.html`, `app.css`, `app.js` | The app shell, inlined into each built file |
+| `engine/FORMAT.md` | How to write a guide: section ids, tracked steps, decisions, links, dates |
+| `tests/test_build.py` | Fast build checks (under a second) |
+| `tests/targeted.py` | Quick UI checks: Back, deep links, scroll restore, carrying over old saved progress |
 | `tests/clickthrough.py` | Full automated click-through at desktop and mobile sizes |
-| `tests/targeted.py` | Quick checks for Back, deep links and scroll restore |
 
 ### Rebuild after changing the guide
 
 ```bash
-python3 source/build.py source/guide.md source/app_template.html index.html
+python3 engine/build.py guides/ussr
 ```
 
-Bump `VERSION` in `source/build.py` for each release: `v1.1.1` for fixes, `v1.2.0` for new guide content.
+Bump `version` in `guides/ussr/guide.json` for each release: `v1.1.x` for fixes, `v1.2.0` for new guide content. Every tracked step needs a `{#id}`; never change an id once released, because saved progress is keyed by it.
 
 ### Run the tests
 
 ```bash
+python3 -m unittest discover tests   # build checks, under a second
 pip install playwright && playwright install chromium
-python3 tests/targeted.py        # about 1 minute
-python3 tests/clickthrough.py    # 15+ minutes: clicks every link on every screen
+python3 tests/targeted.py            # about 10 seconds
+python3 tests/clickthrough.py        # about 10 minutes: clicks every link on every screen
 ```
 
-To use a Chromium that is already installed instead of `playwright install`, set `PW_CHROMIUM` to its path, for example `PW_CHROMIUM=/opt/pw-browsers/chromium python3 tests/targeted.py`.
+To use a Chromium that is already installed instead of `playwright install`, set `PW_CHROMIUM` to its path, for example `PW_CHROMIUM=/opt/pw-browsers/chromium python3 tests/targeted.py`. Both UI tests take an optional path to a built file; the default is `index.html`.
 
 ### Known gaps
 

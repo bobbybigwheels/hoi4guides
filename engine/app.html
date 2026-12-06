@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en" data-mode="desktop">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>__TITLE__ __VERSION__</title>
+<style>
+/*__CSS__*/
+</style>
+</head>
+<body>
+<header id="top">
+  <button class="tbtn" id="backBtn" aria-label="Back">◀ <span class="desk-only">Back</span></button>
+  <nav id="crumbs" aria-label="Breadcrumb"></nav>
+  <button class="tbtn" id="modeBtn" title="Switch view mode"></button>
+  <a class="tbtn" href="#/settings" title="Settings" aria-label="Settings">⚙</a>
+  <a class="tbtn" href="#/" title="Home" aria-label="Home">⌂ <span class="desk-only">Home</span></a>
+</header>
+<main id="main" tabindex="-1"></main>
+<div id="toast" role="status" aria-live="polite"><span id="toastMsg">Step done</span><button id="toastUndo">Undo</button></div>
+<nav id="bottom" aria-label="Mobile navigation">
+  <button id="bBack"><span>◀</span>Back</button>
+  <button data-go="#/"><span>⌂</span>Home</button>
+  <button data-go="#/now"><span>★</span>Now</button>
+  <button data-go="#/search"><span>⌕</span>Search</button>
+</nav>
+<script>
+/*__JS__*/
+</script>
+</body>
