@@ -1,4 +1,4 @@
-import asyncio, json, sys
+import asyncio, json, os, sys
 from playwright.async_api import async_playwright
 import pathlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -18,7 +18,7 @@ async def hsh(pg): return await pg.evaluate("location.hash || '#/'")
 
 async def run(vp, size, mobile):
     async with async_playwright() as p:
-        b = await p.chromium.launch()
+        b = await p.chromium.launch(executable_path=os.environ.get("PW_CHROMIUM") or None)
         pg = await b.new_page(viewport=size, is_mobile=mobile, has_touch=mobile)
         errors = []; pg.on("pageerror", lambda e: errors.append(str(e)))
         net = []; pg.on("request", lambda r: (not r.url.startswith("file:")) and net.append(r.url))
@@ -67,6 +67,8 @@ async def run(vp, size, mobile):
         await fresh(pg, "#/library")
         sit = data["library"]["situations"][9]; tpl = sit["templates"][0]
         await pg.click(f"#acc-{sit['id']} .acc-h"); await pg.wait_for_timeout(80)
+        # Playwright scrolls the card into view before clicking it; measure after that, so the check compares like with like
+        await pg.locator(f"#acc-{sit['id']} .tcard").scroll_into_view_if_needed(); await pg.wait_for_timeout(50)
         sc1 = await pg.evaluate("document.querySelector('#main').scrollTop")
         await pg.click(f"#acc-{sit['id']} .tcard"); await pg.wait_for_timeout(80)
         ok_detail = (await hsh(pg)) == f"#/library/{sit['id']}/{tpl['id']}"

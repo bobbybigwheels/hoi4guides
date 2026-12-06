@@ -1,4 +1,4 @@
-import asyncio, json
+import asyncio, json, os
 from playwright.async_api import async_playwright
 import pathlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -11,7 +11,7 @@ async def main():
   (ROOT / "tests" / "shots").mkdir(exist_ok=True)
   out=[]
   async with async_playwright() as p:
-    b = await p.chromium.launch()
+    b = await p.chromium.launch(executable_path=os.environ.get("PW_CHROMIUM") or None)
     for vp,size,mob in [("desktop",{"width":1440,"height":1280},False),("mobile",{"width":390,"height":844},True)]:
         pg = await b.new_page(viewport=size, is_mobile=mob, has_touch=mob)
         st = lambda: pg.evaluate("document.querySelector('#main').scrollTop")

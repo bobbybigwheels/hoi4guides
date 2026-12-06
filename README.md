@@ -1,6 +1,6 @@
 # HOI4 Guides
 
-## USSR 1936 Campaign Companion — v1.1.0 (Hearts of Iron IV patch 1.20.1)
+## USSR 1936 Campaign Companion — v1.1.1 (Hearts of Iron IV patch 1.20.1)
 
 An offline, single-file reference app for a Soviet Union 1936 → world-conquest campaign: Stalin, historical focus path, Mass Assault, Regular difficulty, Ironman.
 
@@ -43,6 +43,8 @@ pip install playwright && playwright install chromium
 python3 tests/targeted.py        # about 1 minute
 python3 tests/clickthrough.py    # 15+ minutes: clicks every link on every screen
 ```
+
+To use a Chromium that is already installed instead of `playwright install`, set `PW_CHROMIUM` to its path, for example `PW_CHROMIUM=/opt/pw-browsers/chromium python3 tests/targeted.py`.
 
 ### Known gaps
 
