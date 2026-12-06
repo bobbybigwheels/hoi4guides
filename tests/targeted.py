@@ -1,8 +1,8 @@
-import asyncio, json, os
+import asyncio, json, os, sys
 from playwright.async_api import async_playwright
 import pathlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-URL = (ROOT / "index.html").as_uri()
+URL = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else ROOT / "index.html").resolve().as_uri()
 async def fresh(pg, route):
     await pg.goto(URL + "#/"); await pg.evaluate("sessionStorage.clear(); localStorage.clear()")
     await pg.goto(URL + "#/"); await pg.reload(); await pg.wait_for_timeout(80)
@@ -40,6 +40,22 @@ async def main():
             else: await pg.click("#bBack")
             await pg.wait_for_timeout(150); s2 = await st()
             out.append((vp,f"{how} from a long page (Soviet Game Knowledge)", s1>0 and abs(s1-s2)<=2 and (await pg.evaluate("location.hash"))=="#/s/knowledge", f"{s1}→{s2}"))
+        # progress saved by an older build (other storage key, positional ids) is carried over once
+        legacy = await pg.evaluate("DATA.meta.legacy || null")
+        if legacy and vp == "desktop":
+            ids = legacy["ids"]; old_ids = list(ids)[:2] + [k for k in ids if not k.startswith("y")][:1]
+            old = {"ticks": {k: True for k in old_ids}, "recent": [{"id": old_ids[0], "t": 1}], "date": {"y": 1937, "m": 4},
+                   "paranoia": "30", "q": "", "mode": "desktop"}
+            await pg.goto(URL + "#/"); await pg.evaluate("localStorage.clear()")
+            await pg.evaluate(f"localStorage.setItem({json.dumps(legacy['key'])}, {json.dumps(json.dumps(old))})")
+            await pg.reload(); await pg.wait_for_timeout(120)
+            new = await pg.evaluate("JSON.parse(localStorage.getItem(DATA.meta.storage))")
+            meter = next(iter(legacy.get("meters", {})), None)
+            ok = (all(new["ticks"].get(ids[k]) for k in old_ids) and new["date"] == old["date"]
+                  and new["recent"][0]["id"] == ids[old_ids[0]] and (not meter or new["meters"][meter] == "30"))
+            await pg.evaluate(f"location.hash = '#/s/steps'"); await pg.wait_for_timeout(100)
+            shown = await pg.is_checked(f"input[data-ck='{ids[old_ids[0]]}']")
+            out.append((vp, "Old saved progress carried over (ticks, date, recent, meter)", ok and shown, ", ".join(ids[k] for k in old_ids)))
         await pg.close()
     await b.close()
   for o in out: print(("OK  " if o[2] else "XX  ")+o[0]+" | "+o[1]+" | "+o[3])

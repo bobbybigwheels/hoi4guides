@@ -1,0 +1,42 @@
+# Guide format
+
+Each guide lives in `guides/<id>/` and has two files. The engine reads them and never names a country.
+
+| File | Holds |
+| --- | --- |
+| `guide.md` | All content, in Markdown with the markers below |
+| `guide.json` | Title, versions, years, the screens in Home order, and trackers |
+
+Build one guide: `python3 engine/build.py guides/<id>`. The build stops and lists every problem it finds.
+
+## guide.md
+
+| Marker | Example | Rule |
+| --- | --- | --- |
+| Section | `## Navy Plan: When to Start {#navy}` | Every `##` heading needs an id, and every section must be listed in guide.json |
+| Phase section | `## Phase 2: Sep 1936–Sep 1938 — The Purge Chain {#phase2}` | `Phase N: <dates> — <name>`; the dates drive the Now card |
+| Tracked step | `- [ ] Focus **Heavy Industry** {#hi-1936}` | Needs an id. Never change an id once released: saved progress is keyed by it |
+| Step group | `### 1937: Purges 2–3` under the steps section | Starts with a date or date range |
+| Decision | `### Heavy Industry before the purge {#heavy-industry-before-the-purge}` under the decisions section, then `- Why?` and indented reasoning lines | The id becomes the route `#/decisions/<id>` |
+| Link inside the guide | `[Navy Plan](#navy)`, `[why](#heavy-industry-before-the-purge)` | The target id must exist |
+| Outside link | `[HOI4 Wiki](https://hoi4.paradoxwikis.com/...)` | Opens in a new tab |
+| Must-do | `**bold**` | |
+| Timing-critical | `⚠️` in the first two cells of a phase `Date` table row | Shown on the Now card in its window |
+| Unverified | a table cell that is only `?` or says "not yet checked" | Shown as an Unverified badge; the build prints the count |
+
+Dates the parser understands: `~Sep 1936`, `1938`, `Late 1940`, `Early 1945`, `Mid 1943`, `Aug–Sep 1939`, `Jun 1941 – 1943`. Every date must fall inside the guide's years.
+
+## guide.json
+
+| Key | Meaning |
+| --- | --- |
+| `id`, `title`, `shortTitle`, `subtitle` | Names shown in the app and the browser tab |
+| `version`, `patch`, `built` | Guide version (`v1.x.y`: fixes bump the last number, new content the middle), game patch, build date |
+| `years` | First and last in-game year the guide covers |
+| `output` | Where the built file goes |
+| `screens` | Home order. Each has `id` (a `##` section id), `title`, `short`, and optionally `role` |
+| `library` | Situation labels and template names for the Template Library |
+| `meters` | Numbers read off the game mapped to advice by zone (`lt` = below, `lte` = up to and including, none = everything above) |
+| `legacy` | Old storage key and old-to-new item ids, so progress from an older build carries over |
+
+Roles: `steps` (the checklist), `focus` (first table must have Focus, Days and Done columns), `decisions`, `phases` (lists its phase section ids in `phases`), `library`, `setup` (shown in Settings). A screen with `"keyDates": true` feeds its `When` table to the Now card.

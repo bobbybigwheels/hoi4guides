@@ -2,8 +2,10 @@ import asyncio, json, os, sys
 from playwright.async_api import async_playwright
 import pathlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-URL = (ROOT / "index.html").as_uri()
+# Usage: python3 tests/clickthrough.py [built guide file, default index.html]
+URL = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else ROOT / "index.html").resolve().as_uri()
 results = []   # (viewport, control, expected, result, ok)
+strip = lambda h: __import__("re").sub(r"<[^>]+>", "", h)
 def rec(vp, control, expected, ok, detail=""):
     results.append((vp, control, expected, ("PASS" if ok else "FAIL") + (f" ({detail})" if detail else ""), ok))
 
@@ -24,6 +26,8 @@ async def run(vp, size, mobile):
         net = []; pg.on("request", lambda r: (not r.url.startswith("file:")) and net.append(r.url))
         await fresh(pg)
         data = await pg.evaluate("DATA")
+        KEY = json.dumps(data["meta"]["storage"])
+        S1, S2, S3 = data["checklist"][0]["items"][1]["id"], data["checklist"][0]["items"][2]["id"], data["checklist"][1]["items"][0]["id"]
         routes = ["#/"] + ["#/s/" + s["id"] for s in data["sections"] if s.get("kind") not in ("decisions", "phases", "library")]
         routes += ["#/decisions", "#/phases", "#/library", "#/now", "#/search", "#/settings"]
         routes += ["#/phases/%d" % p_["n"] for p_ in data["phases"]]
@@ -137,17 +141,17 @@ async def run(vp, size, mobile):
         rec(vp, "Toast timeout", "Hides after 6 seconds", hidden)
         has_recent = await pg.evaluate(f"!!document.querySelector(\".recent [data-undo='{first}']\")")
         await pg.click(f".recent [data-undo='{first}']"); await pg.wait_for_timeout(150)
-        un = await pg.evaluate(f"!JSON.parse(localStorage.getItem('ussr1936-companion')).ticks['{first}']")
+        un = await pg.evaluate(f"!JSON.parse(localStorage.getItem({KEY})).ticks['{first}']")
         rec(vp, "Recently done → Undo (Now screen)", "Listed, and Undo unticks it", has_recent and un)
         await fresh(pg, "#/s/steps")
-        await pg.check("input[data-ck='y0-1']"); await pg.wait_for_timeout(200)
-        vis = await pg.evaluate("document.querySelector(\"#y0 input[data-ck='y0-1']\").checked && document.querySelector(\"#y0 input[data-ck='y0-1']\").closest('.ck').classList.contains('done')")
-        rec_ok = await pg.evaluate("!!document.querySelector(\".recent [data-undo='y0-1']\")")
-        await pg.uncheck("#y0 input[data-ck='y0-1']"); await pg.wait_for_timeout(150)
-        unt = not await pg.is_checked("#y0 input[data-ck='y0-1']")
+        await pg.check(f"input[data-ck='{S1}']"); await pg.wait_for_timeout(200)
+        vis = await pg.evaluate(f"document.querySelector(\"#y0 input[data-ck='{S1}']\").checked && document.querySelector(\"#y0 input[data-ck='{S1}']\").closest('.ck').classList.contains('done')")
+        rec_ok = await pg.evaluate(f"!!document.querySelector(\".recent [data-undo='{S1}']\")")
+        await pg.uncheck(f"#y0 input[data-ck='{S1}']"); await pg.wait_for_timeout(150)
+        unt = not await pg.is_checked(f"#y0 input[data-ck='{S1}']")
         rec(vp, "Step-by-Step tick / untick", "Ticked step stays visible struck through, shows in Recently done, unticks", vis and rec_ok and unt)
-        await pg.check("input[data-ck='y0-2']"); await pg.reload(); await pg.wait_for_timeout(150)
-        rec(vp, "Ticks survive reload", "Tick still set", await pg.is_checked("input[data-ck='y0-2']"))
+        await pg.check(f"input[data-ck='{S2}']"); await pg.reload(); await pg.wait_for_timeout(150)
+        rec(vp, "Ticks survive reload", "Tick still set", await pg.is_checked(f"input[data-ck='{S2}']"))
 
         # ---- date picker, stepper, keyboard ----
         await fresh(pg, "#/")
@@ -180,11 +184,13 @@ async def run(vp, size, mobile):
         at = await hsh(pg); await pg.click("#backBtn"); await pg.wait_for_timeout(80)
         rec(vp, "Search result click", "Jumps to the matching screen; Back returns Home", cnt > 0 and at == href and (await hsh(pg)) == "#/", f"{cnt} results")
 
-        # ---- paranoia helper ----
-        await pg.fill("#par", "22"); z1 = await pg.inner_text("#parOut")
-        await pg.fill("#par", "60"); z2 = await pg.inner_text("#parOut")
-        await pg.fill("#par", "80"); z3 = await pg.inner_text("#parOut")
-        rec(vp, "Paranoia helper", "Under 25 + Forge advice / 25–75 / over 75", "Forge Reports recommended" in z1 and "25–75" in z2 and "Over 75" in z3)
+        # ---- meters (e.g. the paranoia helper): one value inside each zone shows that zone's advice ----
+        for m in data["meters"]:
+            seen = []
+            for z in m["zones"]:
+                v = z["lt"] - 1 if "lt" in z else z["lte"] if "lte" in z else m["max"]
+                await pg.fill(f"#m-{m['id']}", str(v)); seen.append(strip(z["head"]) in await pg.inner_text(f"#m-{m['id']}-out"))
+            rec(vp, f"Meter: {m['title']}", "Each zone's advice shows for a value inside it", all(seen), str(seen))
 
         # ---- view mode + settings + reset ----
         await fresh(pg, "#/settings")
@@ -198,12 +204,12 @@ async def run(vp, size, mobile):
         else:
             dis = await pg.is_disabled("#modeBtn")
             rec(vp, "View-mode toggle (narrow screen)", "Locked to mobile below 700 px", dis and (await pg.evaluate("document.documentElement.dataset.mode")) == "mobile")
-        await pg.evaluate("location.hash='#/s/steps'"); await pg.wait_for_timeout(60); await pg.check("input[data-ck='y1-0']")
+        await pg.evaluate("location.hash='#/s/steps'"); await pg.wait_for_timeout(60); await pg.check(f"input[data-ck='{S3}']")
         await pg.evaluate("location.hash='#/settings'"); await pg.wait_for_timeout(60)
         await pg.click("#reset1"); conf = await pg.is_visible("#reset2")
-        await pg.click("#resetNo"); kept = await pg.evaluate("JSON.parse(localStorage.getItem('ussr1936-companion')).ticks['y1-0']")
+        await pg.click("#resetNo"); kept = await pg.evaluate(f"JSON.parse(localStorage.getItem({KEY})).ticks['{S3}']")
         await pg.click("#reset1"); await pg.click("#reset2"); await pg.wait_for_timeout(60)
-        cleared = await pg.evaluate("Object.values(JSON.parse(localStorage.getItem('ussr1936-companion')).ticks).filter(Boolean).length === 0")
+        cleared = await pg.evaluate(f"Object.values(JSON.parse(localStorage.getItem({KEY})).ticks).filter(Boolean).length === 0")
         rec(vp, "Reset progress (two-step)", "Asks to confirm; Cancel keeps ticks; Confirm clears", conf and kept and cleared)
 
         # ---- crumbs + top Home ----

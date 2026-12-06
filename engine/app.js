@@ -1,235 +1,63 @@
-<!DOCTYPE html>
-<html lang="en" data-mode="desktop">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="dark">
-<title>USSR 1936 Campaign Companion __VERSION__</title>
-<style>
-:root{
-  --bg:#1a1b1e; --panel:#24262a; --panel2:#2d3035; --line:#3b3f45;
-  --text:#ece8df; --muted:#a8a396; --red:#B22222; --red2:#8e1b1b;
-  --gold:#D4A017; --green:#5aa469; --amber:#d98e1f;
-  --fs:16.5px; --tap:40px; --top:52px; --bottom:0px;
-}
-html[data-mode="mobile"]{ --fs:18px; --tap:48px; --bottom:60px; }
-*{box-sizing:border-box}
-html,body{margin:0;height:100%;background:var(--bg);color:var(--text);
-  font:var(--fs)/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;}
-body{overflow:hidden}
-a{color:var(--gold)}
-a.dl{text-decoration:underline dotted;text-underline-offset:3px}
-b{color:#fff}
-.warn{color:var(--gold)}
-button,select,input{font:inherit;color:inherit}
-button{cursor:pointer}
-:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-
-/* ---------- top bar ---------- */
-#top{position:fixed;inset:0 0 auto 0;height:var(--top);display:flex;align-items:center;gap:6px;
-  padding:0 8px;background:#111214;border-bottom:2px solid var(--red);z-index:10}
-.tbtn{min-width:var(--tap);height:var(--tap);padding:0 10px;border:1px solid var(--line);
-  background:var(--panel);border-radius:8px;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}
-.tbtn:hover{border-color:var(--gold)}
-a.tbtn{text-decoration:none;color:var(--text)}
-.tbtn:disabled{opacity:.45;cursor:default}
-#crumbs{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--muted);font-size:.92em;padding:0 4px}
-#crumbs a{color:var(--text);text-decoration:none}
-#crumbs a:hover{color:var(--gold)}
-#crumbs .sep{margin:0 6px;color:var(--muted)}
-html[data-mode="mobile"] .desk-only{display:none}
-
-/* ---------- main ---------- */
-#main{position:fixed;top:var(--top);bottom:var(--bottom);left:0;right:0;overflow-y:auto;overflow-x:hidden;
-  -webkit-overflow-scrolling:touch}
-.screen{padding:14px 16px 8px;max-width:100%;animation:slidein .18s ease-out}
-.screen.back{animation:slideback .18s ease-out}
-@keyframes slidein{from{transform:translateX(28px);opacity:.3}to{transform:none;opacity:1}}
-@keyframes slideback{from{transform:translateX(-28px);opacity:.3}to{transform:none;opacity:1}}
-@media (prefers-reduced-motion:reduce){.screen,.screen.back{animation:none}}
-h2{margin:2px 0 2px;font-size:1.45em;line-height:1.2}
-h2:focus{outline:none}
-.sub{color:var(--muted);margin:0 0 12px}
-h3{margin:18px 0 8px;font-size:1.12em;color:var(--gold);border-bottom:1px solid var(--line);padding-bottom:4px}
-p{margin:8px 0}
-ul,ol{margin:6px 0 10px;padding-left:1.4em}
-li{margin:3px 0}
-footer.ver{margin:22px 0 10px;padding-top:8px;border-top:1px solid var(--line);color:var(--muted);font-size:.8em;text-align:center}
-
-/* ---------- tables ---------- */
-.tw{overflow:auto;max-height:72vh;border:1px solid var(--line);border-radius:8px;margin:8px 0 12px;background:var(--panel)}
-table{border-collapse:collapse;width:100%;font-size:.93em}
-th,td{padding:6px 9px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left}
-th{position:sticky;top:0;background:#3a1416;color:#fff;z-index:1;white-space:nowrap}
-tr:nth-child(even) td{background:rgba(255,255,255,.025)}
-td:first-child{white-space:nowrap}
-html[data-mode="mobile"] td:first-child{white-space:normal;min-width:6em}
-.unv{display:inline-block;padding:1px 7px;border-radius:10px;background:#4a3a0e;color:var(--gold);font-size:.85em;font-weight:600}
-
-/* ---------- home ---------- */
-.hometop{display:grid;grid-template-columns:1.25fr 1fr;gap:12px;margin-bottom:12px}
-html[data-mode="mobile"] .hometop{grid-template-columns:1fr}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
-.card h4{margin:0 0 8px;font-size:.8em;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
-.now .phase{display:block;font-weight:700;margin-bottom:6px;text-decoration:none;color:#fff}
-.now .phase span{color:var(--muted);font-weight:400}
-.now ul{padding-left:1.1em;margin:4px 0 8px}
-.kv{display:flex;gap:8px;align-items:baseline;margin:4px 0}
-.kv .k{color:var(--muted);min-width:5.5em;font-size:.88em}
-.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-select,input[type=number],input[type=search]{background:var(--panel2);border:1px solid var(--line);border-radius:8px;height:var(--tap);padding:0 10px}
-input[type=search]{width:100%}
-.zone{margin-top:8px;padding:8px 10px;border-radius:8px;font-weight:600}
-.zone.safe{background:#1f3a26;color:#bfe8c8}
-.zone.mid{background:#4a3a0e;color:#ffe39a}
-.zone.high{background:#4d1515;color:#ffc4c4}
-.zone small{display:block;font-weight:400;margin-top:3px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-html[data-mode="mobile"] .grid{grid-template-columns:1fr}
-html[data-mode="mobile"] .navbtn{min-height:56px}
-.navbtn{display:flex;flex-direction:column;justify-content:center;min-height:50px;padding:6px 14px;text-align:left;
-  background:linear-gradient(180deg,var(--red),var(--red2));border:1px solid #c94a4a;border-radius:10px;color:#fff;text-decoration:none}
-.navbtn:hover{filter:brightness(1.12)}
-.navbtn .t{font-weight:700;font-size:1.02em}
-.navbtn .s{font-size:.8em;color:#f1d6d6}
-.navbtn.active{outline:2px solid var(--gold)}
-.navbtn.alt{background:var(--panel2);border-color:var(--line)}
-.navbtn.alt .s{color:var(--muted)}
-.results{margin-top:6px}
-.results a{display:block;padding:8px 10px;border:1px solid var(--line);border-radius:8px;margin:5px 0;text-decoration:none;color:var(--text);background:var(--panel2)}
-.results a b{color:var(--gold)}
-.results small{display:block;color:var(--muted)}
-mark{background:#6b5410;color:#fff;border-radius:3px;padding:0 2px}
-
-/* ---------- checklists ---------- */
-.group{background:var(--panel);border:1px solid var(--line);border-radius:10px;margin:10px 0;padding:6px 12px 10px}
-.group.cur{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset}
-.group h3{border:0;margin:8px 0 4px;display:flex;justify-content:space-between;gap:10px}
-.group h3 .prog{color:var(--muted);font-size:.85em;font-weight:400}
-.ck{display:flex;gap:10px;align-items:flex-start;padding:6px 4px;border-top:1px solid var(--line);min-height:var(--tap)}
-.ck:first-of-type{border-top:0}
-.ck input{width:22px;height:22px;margin-top:2px;flex:none;accent-color:var(--red)}
-.ck.done .lbl{color:var(--muted);text-decoration:line-through}
-.ck .lbl b{color:inherit}
-
-/* ---------- decisions ---------- */
-.dec{background:var(--panel);border:1px solid var(--line);border-radius:10px;margin:8px 0;padding:10px 12px}
-.dec.target{border-color:var(--gold)}
-.dec .dt{display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:700}
-.why{min-height:var(--tap);padding:0 14px;border-radius:8px;border:1px solid var(--gold);background:transparent;color:var(--gold)}
-.dec .body{display:none;margin-top:6px;color:var(--text)}
-.dec.open .body{display:block}
-.dec.open .why{background:var(--gold);color:#1a1b1e}
-
-.pager{display:flex;justify-content:space-between;gap:8px;margin-top:14px}
-.pager a{flex:1}
-.btnrow{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
-.bigbtn{min-height:var(--tap);padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--panel2)}
-.bigbtn.danger{border-color:var(--red);color:#ffb3b3}
-.bigbtn.primary{background:var(--red);border-color:#c94a4a;color:#fff}
-.bigbtn.on{border-color:var(--gold);color:var(--gold)}
-
-/* ---------- library ---------- */
-.acc{background:var(--panel);border:1px solid var(--line);border-radius:10px;margin:6px 0;overflow:hidden}
-.acc.open{border-color:var(--gold)}
-.acc-h{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:var(--tap);padding:8px 12px;text-decoration:none;color:var(--text);font-weight:700}
-.acc-h .chev{color:var(--gold);transition:transform .15s}
-.acc.open .acc-h .chev{transform:rotate(90deg)}
-.acc-b{display:none;padding:0 12px 12px}
-.acc.open .acc-b{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-html[data-mode="mobile"] .acc.open .acc-b{grid-template-columns:1fr}
-.tcard{display:block;padding:10px 12px;border-radius:8px;background:var(--panel2);border:1px solid var(--line);text-decoration:none;color:var(--text)}
-.tcard:hover{border-color:var(--gold)}
-.tcard .n{font-weight:700;color:#fff}
-.tcard .w{color:var(--gold);font-size:.9em}
-.tcard .j{color:var(--muted);font-size:.88em;display:block;margin-top:2px}
-.spec{display:grid;grid-template-columns:11em 1fr;gap:6px 12px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px}
-html[data-mode="mobile"] .spec{grid-template-columns:1fr}
-.spec .k{color:var(--muted)}
-.links a{margin-right:8px}
-/* ---------- toast + recent ---------- */
-#toast{position:fixed;left:50%;bottom:calc(var(--bottom) + 14px);transform:translateX(-50%);background:#0f1011;border:1px solid var(--gold);color:var(--text);
-  border-radius:10px;padding:8px 8px 8px 14px;display:none;align-items:center;gap:12px;z-index:20;box-shadow:0 6px 20px rgba(0,0,0,.5);width:max-content;max-width:92vw}
-#toast.show{display:flex}
-#toast button{min-height:var(--tap);padding:0 14px;border-radius:8px;border:1px solid var(--gold);background:var(--gold);color:#1a1b1e;font-weight:700}
-.recent .ri{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:6px 0;border-top:1px solid var(--line)}
-.recent .ri:first-of-type{border-top:0}
-.recent .ri span{color:var(--muted)}
-.undo{min-height:var(--tap);padding:0 12px;border-radius:8px;border:1px solid var(--gold);background:transparent;color:var(--gold);flex:none}
-.daterow,.daterow .row{flex-wrap:nowrap}
-[data-mode=mobile] .dlab{display:none}
-.stepper{min-width:var(--tap);height:var(--tap);border-radius:8px;border:1px solid var(--line);background:var(--panel2)}
-kbd{background:var(--panel2);border:1px solid var(--line);border-radius:4px;padding:0 6px;font-size:.9em}
-
-/* ---------- mobile bottom nav ---------- */
-#bottom{display:none}
-html[data-mode="mobile"] #bottom{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;
-  height:var(--bottom);background:#111214;border-top:2px solid var(--red);z-index:10;padding-bottom:env(safe-area-inset-bottom)}
-#bottom button{background:none;border:0;color:var(--text);font-size:.85em;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
-#bottom button span{font-size:1.25em;line-height:1}
-</style>
-</head>
-<body>
-<header id="top">
-  <button class="tbtn" id="backBtn" aria-label="Back">◀ <span class="desk-only">Back</span></button>
-  <nav id="crumbs" aria-label="Breadcrumb"></nav>
-  <button class="tbtn" id="modeBtn" title="Switch view mode"></button>
-  <a class="tbtn" href="#/settings" title="Settings" aria-label="Settings">⚙</a>
-  <a class="tbtn" href="#/" title="Home" aria-label="Home">⌂ <span class="desk-only">Home</span></a>
-</header>
-<main id="main" tabindex="-1"></main>
-<div id="toast" role="status" aria-live="polite"><span id="toastMsg">Step done</span><button id="toastUndo">Undo</button></div>
-<nav id="bottom" aria-label="Mobile navigation">
-  <button id="bBack"><span>◀</span>Back</button>
-  <button data-go="#/"><span>⌂</span>Home</button>
-  <button data-go="#/now"><span>★</span>Now</button>
-  <button data-go="#/search"><span>⌕</span>Search</button>
-</nav>
-<script>
-/* USSR 1936 Campaign Companion
- * VERSION is shown in every footer and in Settings. Bump it with each release:
- *   v1.0.1 = fixes, v1.1.0 = new guide content (re-run build.py), v2.0.0 = new features.
- */
-const VERSION = "__VERSION__";
-const PATCH = "__PATCH__";
-const BUILT = "__BUILT__";
-
-/* ---------------------------------------------------------------------------
- * DATA shape (generated by build.py from the guide's Markdown export):
+/* HOI4 guide app engine. Knows nothing about any one country: every name, date range,
+ * screen and tracker comes from DATA, which engine/build.py generates from guides/<id>/.
+ *
+ * DATA shape:
  * {
- *   version, patch, built,
- *   setup:      Block[]                          // "How to use" (shown in Settings)
- *   sections:   [{ id, title, short, kind?, blocks: Block[] }]
- *                 kind: "steps" | "decisions" | "phases" | undefined (plain screen)
+ *   meta:       { id, title, shortTitle, subtitle, version, patch, built, years:[first,last],
+ *                 storage, legacy?:{ key, ids:{oldId:newId}, meters:{meterId:oldField} } }
+ *   engine:     engine version string
+ *   roles:      { steps?, focus?, decisions?, phases?, library?, setup? } -> route of that screen
+ *   setup:      Block[]                          // shown in Settings
+ *   sections:   [{ id, title, short, kind?, blocks: Block[] }]   kind = the screen's role
  *   phases:     [{ n, title, sub, dates, range:[start,end], blocks: Block[] }]
  *   decisions:  [{ slug, title, why }]           // why = HTML
  *   decisionsIntro: string[]                     // HTML paragraphs
  *   checklist:  [{ id, title, range:[start,end], items:[{ id, h }] }]
- *   focusPlan:  [{ n, focus, days, done, start, end }]   // from the Focus Order table
+ *   focusPlan:  [{ n, focus, days, done, start, end }]   // from the focus screen's table
  *   timeline:   [{ when, what, r:[start,end] }]  // key dates + timing-critical (⚠️) rows
+ *   meters:     [{ id, title, label, min, max, empty, zones:[{ lt?|lte?, cls, head, tip }],
+ *                  notes:[{ before?|from?, text }] }]
  *   search:     [{ route, title, text }]
- *   library:    { intro, ma, situations:[{ id, label, full, links:[[label,route]],
+ *   library?:   { intro, ma, noteTitle, situations:[{ id, label, full, links:[[label,route]],
  *                 templates:[{ id, name, line, support, width, notes, core, extra?, how? }] }] }
  * }
- * Block = { t:"p", h } | { t:"h", h } | { t:"ul"|"ol"|"check", items:[html] }
+ * Block = { t:"p", h } | { t:"h", h } | { t:"ul"|"ol", items:[html] } | { t:"check", items:[{ id, h }] }
  *       | { t:"table", head:[html], rows:[[html]] }
  * Month indexes: year*12 + month(0-11), e.g. Sep 1938 = 1938*12+8.
  * All HTML strings come from the guide and were escaped at build time.
- * ------------------------------------------------------------------------- */
+ */
 const DATA = /*__APP_DATA__*/null;
 
+const META = DATA.meta, VERSION = META.version, PATCH = META.patch, BUILT = META.built;
+const [FIRST_YEAR, LAST_YEAR] = META.years;
 const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
-const KEY = "ussr1936-companion";
+const KEY = META.storage;
 const $ = (s, r = document) => r.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const strip = h => String(h).replace(/<[^>]+>/g, "");
 
 /* ---------- storage (works offline and from file://; falls back to memory) ---------- */
 let storageOK = true;
+/* Progress saved by an older build under another key and with other item ids is carried over once. */
+function fromLegacy() {
+  const L = META.legacy;
+  const old = L && JSON.parse(localStorage.getItem(L.key) || "null");
+  if (!old) return {};
+  const id = k => L.ids[k] || k, ticks = {}, meters = {};
+  Object.entries(old.ticks || {}).forEach(([k, v]) => { ticks[id(k)] = v; });
+  Object.entries(L.meters || {}).forEach(([m, f]) => { if (old[f] !== undefined) meters[m] = old[f]; });
+  return { ticks, meters, recent: (old.recent || []).map(r => ({ ...r, id: id(r.id) })),
+    date: old.date, mode: old.mode, q: old.q };
+}
 const state = (() => {
-  const base = { ticks: {}, recent: [], date: { y: 1936, m: 0 }, mode: "desktop", paranoia: "", q: "" };
-  try { const s = JSON.parse(localStorage.getItem(KEY) || "{}"); return Object.assign(base, s); }
-  catch (e) { storageOK = false; return base; }
+  const base = { schema: 2, ticks: {}, recent: [], date: { y: FIRST_YEAR, m: 0 }, mode: "desktop", meters: {}, q: "" };
+  try {
+    const saved = localStorage.getItem(KEY);
+    const s = saved ? JSON.parse(saved) : fromLegacy();
+    const st = Object.assign(base, s);
+    if (!saved && META.legacy) localStorage.setItem(KEY, JSON.stringify(st));
+    return st;
+  } catch (e) { storageOK = false; return base; }
 })();
 function save() {
   try { localStorage.setItem(KEY, JSON.stringify(state)); }
@@ -246,8 +74,7 @@ const saveOpen = () => sess.set("open", [...openDecs]);
 /* text of every tickable item, for the Recently done list and the toast */
 const ITEMS = {};
 DATA.checklist.forEach(g => g.items.forEach(i => { ITEMS[i.id] = i.h; }));
-DATA.sections.forEach(sec => sec.blocks.forEach((b, bi) => { if (b.t === "check") b.items.forEach((h, ii) => { ITEMS[`${sec.id}-${bi}-${ii}`] = h; }); }));
-DATA.phases.forEach(p => p.blocks.forEach((b, bi) => { if (b.t === "check") b.items.forEach((h, ii) => { ITEMS[`phase${p.n}-${bi}-${ii}`] = h; }); }));
+[...DATA.sections, ...DATA.phases].forEach(s => s.blocks.forEach(b => { if (b.t === "check") b.items.forEach(i => { ITEMS[i.id] = i.h; }); }));
 const nowIdx = () => state.date.y * 12 + state.date.m;
 const fmtIdx = i => MONTHS[i % 12] + " " + Math.floor(i / 12);
 
@@ -266,15 +93,15 @@ $("#modeBtn").addEventListener("click", () => {
 window.addEventListener("resize", () => { const before = document.documentElement.dataset.mode; applyMode(); if (before !== document.documentElement.dataset.mode) render("same"); });
 
 /* ---------- rendering helpers ---------- */
-const footer = () => `<footer class="ver">${VERSION} · Patch ${PATCH} · Built ${BUILT}</footer>`;
-function renderBlocks(blocks, ns) {
-  return blocks.map((b, bi) => {
+const footer = () => `<footer class="ver">${VERSION} · engine ${DATA.engine} · Patch ${PATCH} · Built ${BUILT}</footer>`;
+function renderBlocks(blocks) {
+  return blocks.map(b => {
     switch (b.t) {
       case "p": return `<p>${b.h}</p>`;
       case "h": return `<h3>${b.h}</h3>`;
       case "ul": return `<ul>${b.items.map(i => `<li>${i}</li>`).join("")}</ul>`;
       case "ol": return `<ol>${b.items.map(i => `<li>${i}</li>`).join("")}</ol>`;
-      case "check": return `<div class="group">${b.items.map((i, ii) => checkRow(`${ns}-${bi}-${ii}`, i)).join("")}</div>`;
+      case "check": return `<div class="group">${b.items.map(i => checkRow(i.id, i.h)).join("")}</div>`;
       case "table": return `<div class="tw"><table><thead><tr>${b.head.map(h => `<th>${h}</th>`).join("")}</tr></thead><tbody>${
         b.rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
     }
@@ -311,7 +138,7 @@ function nowCard() {
     }
   }
   const warns = DATA.timeline.filter(t => t.r[1] >= n && t.r[0] <= n + 3);
-  const yearOpts = []; for (let y = 1936; y <= 1948; y++) yearOpts.push(`<option${y === state.date.y ? " selected" : ""}>${y}</option>`);
+  const yearOpts = []; for (let y = FIRST_YEAR; y <= LAST_YEAR; y++) yearOpts.push(`<option${y === state.date.y ? " selected" : ""}>${y}</option>`);
   const monthOpts = MONTHS.map((m, i) => `<option value="${i}"${i === state.date.m ? " selected" : ""}>${m}</option>`).join("");
   return `<div class="card now">
     <h4>Now · ${fmtIdx(n)}</h4>
@@ -323,30 +150,29 @@ function nowCard() {
     ${after ? `<div class="kv"><span class="k">Then</span><span>${after.focus}</span></div>` : ""}
     <div class="kv"><span class="k">Next steps</span><span>${actions.length ? "" : "All steps ticked."}</span></div>
     ${actions.length ? `<div>${actions.map(a => checkRow(a.id, a.h)).join("")}</div>` : ""}
-    ${overdue ? `<p class="sub"><a href="#/s/steps">${overdue} earlier step${overdue > 1 ? "s" : ""} not ticked</a></p>` : ""}
+    ${overdue ? `<p class="sub"><a href="${DATA.roles.steps}">${overdue} earlier step${overdue > 1 ? "s" : ""} not ticked</a></p>` : ""}
     <div class="kv"><span class="k">Next 3 months</span><span>${warns.length ? "" : "No timing-critical items."}</span></div>
     ${warns.length ? `<ul>${warns.map(w => `<li><span class="warn">⚠️</span> <b>${w.when}</b>: ${w.what}</li>`).join("")}</ul>` : ""}
   </div>`;
 }
-function paranoiaCard() {
+/* Meters: a number the player reads off the game (e.g. paranoia) mapped to advice by zone. */
+function meterCards() {
   const n = nowIdx();
-  let note = "";
-  if (n < 1936 * 12 + 3) note = "Paranoia starts with the event around 3 Apr 1936.";
-  else if (n >= 1938 * 12 + 2) note = "On plan, The Bloc of Rights and Trotskyites removed paranoia (~Mar 1938).";
-  return `<div class="card"><h4>Paranoia helper</h4>
-    <label class="row">Current paranoia <input type="number" id="par" min="0" max="100" inputmode="numeric" value="${esc(state.paranoia)}" style="width:6.5em"></label>
-    <div id="parOut">${paranoiaZone(state.paranoia)}</div>
-    ${note ? `<p class="sub" style="margin-top:8px">${note}</p>` : ""}
+  return DATA.meters.map(m => {
+    const note = m.notes.find(x => ("before" in x && n < x.before) || ("from" in x && n >= x.from));
+    const v = state.meters[m.id] ?? "";
+    return `<div class="card meter"><h4>${esc(m.title)}</h4>
+    <label class="row">${esc(m.label)} <input type="number" data-meter="${m.id}" id="m-${m.id}" min="${m.min}" max="${m.max}" inputmode="numeric" value="${esc(v)}" style="width:6.5em"></label>
+    <div id="m-${m.id}-out">${meterZone(m, v)}</div>
+    ${note ? `<p class="sub" style="margin-top:8px">${note.text}</p>` : ""}
   </div>`;
+  }).join("");
 }
-function paranoiaZone(v) {
-  if (v === "" || v === null || isNaN(+v)) return `<p class="sub">Enter a value from 0 to 100.</p>`;
-  v = Math.max(0, Math.min(100, +v));
-  const forge = `<a href="#/decisions/${DATA.decisions[2].slug}">Forge Satisfactory Production Reports</a>`;
-  if (v < 20) return `<div class="zone safe">Under 25: safe, no purges.<small>Keep 25 PP banked for the next ${forge}.</small></div>`;
-  if (v < 25) return `<div class="zone safe">Under 25: safe, but close.<small>Forge Reports recommended now (25 PP, −20 paranoia) if it's off cooldown: ${forge}.</small></div>`;
-  if (v <= 75) return `<div class="zone mid">25–75: random purges possible.<small>Forge Reports recommended now if off cooldown. Secure the Administration and The Workers' Dictatorship also lower paranoia.</small></div>`;
-  return `<div class="zone high">Over 75: Great Purges possible.<small>Forge Reports recommended now if off cooldown, and take any paranoia-lowering focus available.</small></div>`;
+function meterZone(m, v) {
+  if (v === "" || v === null || isNaN(+v)) return `<p class="sub">${esc(m.empty)}</p>`;
+  v = Math.max(m.min, Math.min(m.max, +v));
+  const z = m.zones.find(z => ("lt" in z ? v < z.lt : "lte" in z ? v <= z.lte : true));
+  return `<div class="zone ${z.cls}">${z.head}<small>${z.tip}</small></div>`;
 }
 
 /* ---------- search ---------- */
@@ -407,7 +233,7 @@ function templateScreen(sitId, tplId) {
       <div class="spec">${rows.map(r => `<span class="k">${r[0]}</span><span>${r[1]}</span>`).join("")}</div>
       ${t.how ? `<h3>How to use it</h3><ol>${t.how.map(h => `<li>${h}</li>`).join("")}</ol>` : ""}
       ${t.core ? `<p>${t.core}</p>` : ""}
-      <h3>Mass Assault width adjustment</h3><p>${LIB.ma}</p>
+      ${LIB.ma ? `<h3>${esc(LIB.noteTitle)}</h3><p>${LIB.ma}</p>` : ""}
       ${links ? `<h3>Related</h3><p class="links">${links}</p>` : ""}
       <div class="btnrow"><button class="bigbtn primary" data-back>◀ Back to ${esc(sit.label)}</button></div>` };
 }
@@ -416,17 +242,17 @@ function templateScreen(sitId, tplId) {
 function homeScreen() {
   const ph = activePhase();
   const btns = DATA.sections.map(s => {
-    const active = s.id === "phases";
+    const active = s.kind === "phases";
     const route = s.kind === "decisions" ? "#/decisions" : s.kind === "phases" ? "#/phases" : s.kind === "library" ? "#/library" : "#/s/" + s.id;
     return `<a class="navbtn${active ? " active" : ""}" href="${route}"><span class="t">${esc(s.title)}</span><span class="s">${active ? "Now: " + ph.title + " · " + esc(ph.dates) : esc(s.short)}</span></a>`;
   }).join("");
-  return { crumbs: [], html: `<h2 tabindex="-1">USSR 1936 Campaign Companion</h2>
-    <p class="sub">Stalin · historical path · Mass Assault · Regular · Ironman</p>
-    <div class="hometop">${nowCard()}<div>${paranoiaCard()}<div class="card" style="margin-top:12px"><h4>Search</h4>${searchBox()}</div></div></div>
+  return { crumbs: [], html: `<h2 tabindex="-1">${esc(META.title)}</h2>
+    <p class="sub">${esc(META.subtitle)}</p>
+    <div class="hometop">${nowCard()}<div>${meterCards()}<div class="card" style="margin-top:12px"><h4>Search</h4>${searchBox()}</div></div></div>
     <div class="grid">${btns}</div>` };
 }
 function nowScreen() {
-  return { crumbs: [["Now", "#/now"]], html: `<h2 tabindex="-1">Now</h2><p class="sub">Set the in-game date; the card follows the plan.</p>${nowCard()}${recentCard()}${paranoiaCard()}` };
+  return { crumbs: [["Now", "#/now"]], html: `<h2 tabindex="-1">Now</h2><p class="sub">Set the in-game date; the card follows the plan.</p>${nowCard()}${recentCard()}${meterCards()}` };
 }
 function searchScreen() {
   return { crumbs: [["Search", "#/search"]], html: `<h2 tabindex="-1">Search</h2><div class="card">${searchBox()}</div>` };
@@ -436,7 +262,7 @@ function sectionScreen(id) {
   if (!s) return notFound();
   if (s.kind === "steps") return stepsScreen(s);
   if (s.kind === "library") return libraryScreen();
-  return { crumbs: [[s.title, "#/s/" + id]], html: `<h2 tabindex="-1">${esc(s.title)}</h2><p class="sub">${esc(s.short)}</p>${renderBlocks(s.blocks, id)}` };
+  return { crumbs: [[s.title, "#/s/" + id]], html: `<h2 tabindex="-1">${esc(s.title)}</h2><p class="sub">${esc(s.short)}</p>${renderBlocks(s.blocks)}` };
 }
 function stepsScreen(s) {
   const cur = currentGroup();
@@ -446,9 +272,9 @@ function stepsScreen(s) {
     const d = g.items.filter(i => state.ticks[i.id]).length;
     return `<div class="group${cur && cur.id === g.id ? " cur" : ""}" id="${g.id}"><h3><span>${g.title}${cur && cur.id === g.id ? ' <span class="warn">· now</span>' : ""}</span><span class="prog">${d}/${g.items.length}</span></h3>${g.items.map(i => checkRow(i.id, i.h)).join("")}</div>`;
   }).join("");
-  return { crumbs: [[s.title, "#/s/steps"]], scrollTo: cur ? cur.id : null,
+  return { crumbs: [[s.title, "#/s/" + s.id]], scrollTo: cur ? cur.id : null,
     keepScroll: true,
-    html: `<h2 tabindex="-1">${esc(s.title)}</h2><p class="sub">${done} of ${total} steps done · progress is saved on this device · ticked steps stay here and can be unticked</p>${recentCard()}${renderBlocks(s.blocks, "steps")}${groups}` };
+    html: `<h2 tabindex="-1">${esc(s.title)}</h2><p class="sub">${done} of ${total} steps done · progress is saved on this device · ticked steps stay here and can be unticked</p>${recentCard()}${renderBlocks(s.blocks)}${groups}` };
 }
 function phasesMenu() {
   const ph = activePhase();
@@ -460,8 +286,7 @@ function phaseScreen(n) {
   if (!p) return notFound();
   const prev = DATA.phases.find(x => x.n === n - 1), next = DATA.phases.find(x => x.n === n + 1);
   return { crumbs: [["Phases", "#/phases"], [p.title, "#/phases/" + n]],
-    html: `<h2 tabindex="-1">${p.title}: ${p.sub}</h2><p class="sub">${esc(p.dates)}</p>${renderBlocks(p.blocks, "phase" + n)}
-    ${n === 1 ? `<p><a class="dl" href="#/s/scw">Spanish Civil War playbook →</a></p>` : ""}
+    html: `<h2 tabindex="-1">${p.title}: ${p.sub}</h2><p class="sub">${esc(p.dates)}</p>${renderBlocks(p.blocks)}
     <div class="pager">${prev ? `<a class="navbtn alt" href="#/phases/${prev.n}"><span class="t">◀ ${prev.title}</span><span class="s">${esc(prev.dates)}</span></a>` : "<span></span>"}
     ${next ? `<a class="navbtn alt" href="#/phases/${next.n}" style="text-align:right"><span class="t">${next.title} ▶</span><span class="s">${esc(next.dates)}</span></a>` : "<span></span>"}</div>` };
 }
@@ -490,7 +315,7 @@ function settingsScreen() {
       <div class="btnrow" id="resetRow"><button class="bigbtn danger" id="reset1">Reset progress…</button></div></div>
     <div class="card" style="margin-top:12px"><h4>Keyboard shortcuts</h4>
       <p><kbd>/</kbd> search · <kbd>h</kbd> home · <kbd>n</kbd> now · <kbd>s</kbd> step-by-step · <kbd>f</kbd> focus order · <kbd>[</kbd> <kbd>]</kbd> previous / next month · <kbd>Esc</kbd> back</p></div>
-    <h3>Setup and patch notes</h3>${renderBlocks(DATA.setup, "setup")}` };
+    <h3>Setup and patch notes</h3>${renderBlocks(DATA.setup)}` };
 }
 function notFound() {
   return { crumbs: [["Not found", location.hash]], html: `<h2 tabindex="-1">Screen not found</h2><p>That link doesn't match a screen. <a href="#/">Go home</a>.</p>` };
@@ -541,7 +366,7 @@ function render(mode) {
   if (mode !== "same") { const h2 = $("h2", main); if (h2) h2.focus({ preventScroll: true }); }
   if (location.hash === "#/search") { const q = $("#q"); if (q) q.focus(); }
   shownHash = curHash();
-  document.title = (current.crumbs.length ? current.crumbs[current.crumbs.length - 1][0] + " · " : "") + "USSR 1936 Companion " + VERSION;
+  document.title = (current.crumbs.length ? current.crumbs[current.crumbs.length - 1][0] + " · " : "") + META.shortTitle + " " + VERSION;
 }
 function onHash() {
   const h = curHash();
@@ -618,12 +443,15 @@ document.addEventListener("change", e => {
 });
 document.addEventListener("input", e => {
   const t = e.target;
-  if (t.id === "par") { state.paranoia = t.value; save(); $("#parOut").innerHTML = paranoiaZone(t.value); }
+  if (t.dataset && t.dataset.meter) {
+    const m = DATA.meters.find(x => x.id === t.dataset.meter);
+    state.meters[m.id] = t.value; save(); $(`#m-${m.id}-out`).innerHTML = meterZone(m, t.value);
+  }
   if (t.id === "q") { state.q = t.value; save(); $("#qres").innerHTML = searchResults(t.value); }
 });
 function stepMonth(d) {
   let i = nowIdx() + d;
-  i = Math.max(1936 * 12, Math.min(1948 * 12 + 11, i));
+  i = Math.max(FIRST_YEAR * 12, Math.min(LAST_YEAR * 12 + 11, i));
   state.date = { y: Math.floor(i / 12), m: i % 12 }; save(); render("same");
 }
 document.addEventListener("click", e => {
@@ -653,7 +481,7 @@ document.addEventListener("click", e => {
     $("#resetRow").innerHTML = `<button class="bigbtn danger" id="reset2">Yes, clear all ticks</button><button class="bigbtn" id="resetNo">Cancel</button>`;
     return;
   }
-  if (e.target.id === "reset2") { state.ticks = {}; state.recent = []; state.paranoia = ""; save(); render("same"); return; }
+  if (e.target.id === "reset2") { state.ticks = {}; state.recent = []; state.meters = {}; save(); render("same"); return; }
   if (e.target.id === "resetNo") { render("same"); return; }
 });
 document.addEventListener("keydown", e => {
@@ -665,8 +493,8 @@ document.addEventListener("keydown", e => {
     case "/": if (curHash() === "#/") { e.preventDefault(); $("#q").focus(); } else go("#/search"); break;
     case "h": go("#/"); break;
     case "n": go("#/now"); break;
-    case "s": go("#/s/steps"); break;
-    case "f": go("#/s/focus"); break;
+    case "s": if (DATA.roles.steps) go(DATA.roles.steps); break;
+    case "f": if (DATA.roles.focus) go(DATA.roles.focus); break;
     case "[": stepMonth(-1); break;
     case "]": stepMonth(1); break;
   }
@@ -677,6 +505,3 @@ applyMode();
 if (navStack[navStack.length - 1] !== curHash()) navStack.push(curHash());
 sess.set("nav", navStack);
 render(scrolls[curHash()] !== undefined ? "back" : "fwd");
-</script>
-</body>
-</html>

@@ -2,65 +2,7 @@
 
 Updated Dec 5, 2026 · Patch 1.20.1 · Regular · Ironman
 
-## Home
-
-Open a title to see what's in that section, then click the link to jump there.
-
-- Start here
-
-  [How to use this guide](#mabzcs7qz77.107): setup, DLC flags, patch notes
-
-  [Full Playthrough: Step by Step](#mabzcs7qz77.53377): the whole game as a checklist
-
-  [Quick Reference Card](#mabzcs7qz77.24544): focus order, PP order, paranoia, templates, key dates
-
-  [Research Plan](#mabzcs7qz77.67746): what to research each year, and what to skip
-
-  [Key Decisions Explained](#mabzcs7qz77.70629): open any decision to see why
-
-  [Soviet Game Knowledge (verified for 1.20.1)](#mabzcs7qz77.96794): spirits, paranoia, advisors, diplomacy odds, Mass Assault
-- Play by phase
-
-  [Phase 1: 1936 — Industry and the road to the purge](#mabzcs7qz77.28115)
-
-  [Spanish Civil War playbook](#mabzcs7qz77.44670)
-
-  [Phase 2: 1936–1938 — Purge chain, then the economy focuses](#mabzcs7qz77.29955)
-
-  [Phase 3: 1938–1939 — Military switch, Lessons of War, border wars](#mabzcs7qz77.32112)
-
-  [Phase 4: 1939–1941 — Expand and build the wall](#mabzcs7qz77.34466)
-
-  [Phase 5: 1941–1943 — Hold, win the air, encircle](#mabzcs7qz77.17366)
-
-  [Phase 6: Allies first or Asia first](#mabzcs7qz77.19401)
-- Army and templates
-
-  [Division templates and upgrade timing](#mabzcs7qz77.11920)
-
-  [Template library: every military situation](#mabzcs7qz77.50119)
-
-  [Late-game low-supply strike group](#mabzcs7qz77.52327)
-
-  [Officer corps and generals](#mabzcs7qz77.48416)
-- Economy, defense and air
-
-  [Construction and production priorities](#mabzcs7qz77.46272)
-
-  [Defensive line and supply](#mabzcs7qz77.13899)
-
-  [Air force and intelligence](#mabzcs7qz77.15703)
-
-  [Navy Plan](#mabzcs7qz77.130431): when to start, focuses, ratios, deadlines
-- Achievements, warnings, sources
-
-  [Achievements along the way](#mabzcs7qz77.40880)
-
-  [Warnings and triggers](#mabzcs7qz77.21362)
-
-  [Sources and credits](#mabzcs7qz77.22756)
-
-## How to use this guide
+## How to use this guide {#setup}
 
 Keep the Quick Reference Card open while you play, then work down one phase table at a time. Each row is an action: **bold** means do it, and ⚠️ means the timing matters.
 
@@ -75,89 +17,138 @@ Keep the Quick Reference Card open while you play, then work down one phase tabl
 - Patch 1.19.3 changed support companies: support artillery penalties rose to −50%, infantry guns now scale off artillery tech, and line artillery got much more breakthrough. **Use line artillery in templates, not support artillery.**
 - Focus names come from your focus-tree screenshots. Focus **dates are estimates** (about 70 days per focus, 35 for the shortened ones); check exact costs and effects in the tooltips.
 
-## Full Playthrough: Step by Step
+## Full Playthrough: Step by Step {#steps}
 
 Tick each step as you do it. Details for each one are in the phase sections below.
 
 ### 1936: Industry and the road to the purge
 
-- [ ] Pause on 1 Jan. Focus **[Heavy Industry](#mabzcs7qz77.75261)** (35 days) → **Infrastructure Effort** (35 days)
-- [ ] Research: Basic Machine Tools, Construction I, Electronic Engineering (3 slots at start; see Research Plan)
-- [ ] All construction on civilian factories; cancel old tank and bomber lines
-- [ ] [Hire Voznesensky (construction), then Kalinin (stability)](#mabzcs7qz77.76267)
-- [ ] Focus **The Path of Marxism-Leninism → The Centre → The Stalin Constitution**
-- [ ] April: paranoia starts. [Forge Reports before it reaches 25](#mabzcs7qz77.75818)
-- [ ] July: Spanish Civil War. Send 3–5 divisions and 1–2 fighter wings
-- [ ] \~Sep: **The Zinovyevite Terrorist Center** (purge 1). Then fill the 175-day wait: **Secure the Administration → Socialism in One Country**
+- [ ] Pause on 1 Jan. Focus **[Heavy Industry](#heavy-industry-before-the-purge)** (35 days) → **Infrastructure Effort** (35 days) {#pause-on-1-jan-focus-heavy}
+- [ ] Research: Basic Machine Tools, Construction I, Electronic Engineering (3 slots at start; see Research Plan) {#research-basic-machine-tools}
+- [ ] All construction on civilian factories; cancel old tank and bomber lines {#all-construction-on-civilian}
+- [ ] [Hire Voznesensky (construction), then Kalinin (stability)](#voznesensky-first-then-kalinin) {#hire-voznesensky-construction}
+- [ ] Focus **The Path of Marxism-Leninism → The Centre → The Stalin Constitution** {#focus-the-path-of-marxism}
+- [ ] April: paranoia starts. [Forge Reports before it reaches 25](#forge-reports-before-paranoia-hits-25) {#april-paranoia-starts-forge}
+- [ ] July: Spanish Civil War. Send 3–5 divisions and 1–2 fighter wings {#july-spanish-civil-war-send-3-5}
+- [ ] \~Sep: **The Zinovyevite Terrorist Center** (purge 1). Then fill the 175-day wait: **Secure the Administration → Socialism in One Country** {#sep-the-zinovyevite-terrorist}
 
 ### 1937: Purges 2–3, economy in the waits
 
-- [ ] Finish wait 1 with **The Collectivization Process** (+10% max factories per state, 2 civilian factories)
-- [ ] \~Feb: **The Anti-Soviet Trotskyist Center** (purge 2) → **The Workers' Dictatorship** → **The Military Conspiracy** (purge 3)
-- [ ] [Keep paranoia under 25](#mabzcs7qz77.75502); Partial Mobilization once Secure the Administration cuts law costs
-- [ ] \~Jul: fill wait 2 with **[Finish the Five Year Plan → Third Five Year Plan](#mabzcs7qz77.77319) → Increase State Reserves**
-- [ ] Pick Chief of Army and Chief of Air Force
+- [ ] Finish wait 1 with **The Collectivization Process** (+10% max factories per state, 2 civilian factories) {#finish-wait-1-with-the}
+- [ ] \~Feb: **The Anti-Soviet Trotskyist Center** (purge 2) → **The Workers' Dictatorship** → **The Military Conspiracy** (purge 3) {#feb-the-anti-soviet-trotskyist}
+- [ ] [Keep paranoia under 25](#take-each-purge-focus-the-day-it-unlocks); Partial Mobilization once Secure the Administration cuts law costs {#keep-paranoia-under-25-partial}
+- [ ] \~Jul: fill wait 2 with **[Finish the Five Year Plan → Third Five Year Plan](#third-five-year-plan-before-any-war-with-a-major) → Increase State Reserves** {#jul-fill-wait-2-with-finish-the}
+- [ ] Pick Chief of Army and Chief of Air Force {#pick-chief-of-army-and-chief-of}
 
 ### 1938: Purge ends, research slot, military switch
 
-- [ ] \~Jan: **The Bloc of Rights and Trotskyites** (purge 4). Paranoia is gone by \~Mar
-- [ ] Focus **[National Specialists → Develop the Urals → Eastern Development → The USSR Academy of Sciences](#mabzcs7qz77.77571)** (+1 research slot \~Sep)
-- [ ] Hire Stalingrad Tractor Factory (half price after National Specialists)
-- [ ] [Switch construction to military factories (mid-1938)](#mabzcs7qz77.77113)
-- [ ] [Research the 1934 Heavy tank](#mabzcs7qz77.79314) and design the space-marine heavy tank
-- [ ] Win the Lake Khasan border conflict
+- [ ] \~Jan: **The Bloc of Rights and Trotskyites** (purge 4). Paranoia is gone by \~Mar {#jan-the-bloc-of-rights-and}
+- [ ] Focus **[National Specialists → Develop the Urals → Eastern Development → The USSR Academy of Sciences](#the-academy-of-sciences-path)** (+1 research slot \~Sep) {#focus-national-specialists}
+- [ ] Hire Stalingrad Tractor Factory (half price after National Specialists) {#hire-stalingrad-tractor-factory}
+- [ ] [Switch construction to military factories (mid-1938)](#civilian-factories-until-mid-1938) {#switch-construction-to-military}
+- [ ] [Research the 1934 Heavy tank](#1934-heavy-tank-in-1936) and design the space-marine heavy tank {#research-the-1934-heavy-tank-and}
+- [ ] Win the Lake Khasan border conflict {#win-the-lake-khasan-border}
 
 ### 1939: Third FYP done, army focuses, pact
 
-- [ ] Focus **[Shift To Armaments Production](#mabzcs7qz77.78339) → Optimize Production Lines → Steel Casting Industry** (done \~Mar)
-- [ ] Focus **Strengthen the Mobilization Plan → Cohesion First → Rehabilitated Military** (done \~Jul)
-- [ ] Focus **Military Reorganization** (only when no fighting needs XP) **→ Experts in Camouflage** (+5 max entrenchment)
-- [ ] [Accept Molotov–Ribbentrop when Germany offers it](#mabzcs7qz77.79048) (August); take eastern Poland in September
-- [ ] Win Khalkhin Gol; bring the Spanish volunteers home first
-- [ ] Baltic ultimatums (they cede unless a major protects them); Finland refuses → Winter War with space marines
-- [ ] War Economy as soon as allowed; NKVD agency: Cryptology
+- [ ] Focus **[Shift To Armaments Production](#shift-to-armaments-production-not-reorganize-the) → Optimize Production Lines → Steel Casting Industry** (done \~Mar) {#focus-shift-to-armaments}
+- [ ] Focus **Strengthen the Mobilization Plan → Cohesion First → Rehabilitated Military** (done \~Jul) {#focus-strengthen-the}
+- [ ] Focus **Military Reorganization** (only when no fighting needs XP) **→ Experts in Camouflage** (+5 max entrenchment) {#focus-military-reorganization}
+- [ ] [Accept Molotov–Ribbentrop when Germany offers it](#policy-of-individual-security-approach-germany-o) (August); take eastern Poland in September {#accept-molotov-ribbentrop-when}
+- [ ] Win Khalkhin Gol; bring the Spanish volunteers home first {#win-khalkhin-gol-bring-the}
+- [ ] Baltic ultimatums (they cede unless a major protects them); Finland refuses → Winter War with space marines {#baltic-ultimatums-they-cede}
+- [ ] War Economy as soon as allowed; NKVD agency: Cryptology {#war-economy-as-soon-as-allowed}
 
 ### 1940 – May 1941: Build the wall
 
-- [ ] Focus **Found the PCDI → Military Engineering University → Improve the Stalin Line** (done \~Mar 1940)
-- [ ] Focus **PC of Mechanical Engineering → The Means to Wage War → Superior War Machines** (done \~Aug)
-- [ ] Focus **Leningrad Polytechnical Institute** (+1 research slot, done \~Oct)
-- [ ] Focus **Transpolar Flights → Expand the Aircraft Industry → Increase Aircraft Production → Ground Support** (done \~Jun 1941)
-- [ ] Forts on top of the Stalin Line focus forts; supply hubs and railways behind it
-- [ ] Extensive conscription; upgrade armies one at a time
-- [ ] Freeze templates two months before June 1941
-- [ ] Everyone dug in on Hold; tank reserves behind Belarus and Ukraine
+- [ ] Focus **Found the PCDI → Military Engineering University → Improve the Stalin Line** (done \~Mar 1940) {#focus-found-the-pcdi-military}
+- [ ] Focus **PC of Mechanical Engineering → The Means to Wage War → Superior War Machines** (done \~Aug) {#focus-pc-of-mechanical}
+- [ ] Focus **Leningrad Polytechnical Institute** (+1 research slot, done \~Oct) {#focus-leningrad-polytechnical}
+- [ ] Focus **Transpolar Flights → Expand the Aircraft Industry → Increase Aircraft Production → Ground Support** (done \~Jun 1941) {#focus-transpolar-flights-expand}
+- [ ] Forts on top of the Stalin Line focus forts; supply hubs and railways behind it {#forts-on-top-of-the-stalin-line}
+- [ ] Extensive conscription; upgrade armies one at a time {#extensive-conscription-upgrade}
+- [ ] Freeze templates two months before June 1941 {#freeze-templates-two-months}
+- [ ] Everyone dug in on Hold; tank reserves behind Belarus and Ukraine {#everyone-dug-in-on-hold-tank}
 
 ### Jun 1941 – 1943: Hold, then counter-attack
 
-- [ ] Barbarossa: hold; all fighters over Belarus and the Baltics
-- [ ] Focus **Desperate Measures** on day 1, then **An Adaptable Army → Penal Battalions** before winter
-- [ ] Focus **Development of Tankograd → Merge Tank and Materiel Plants**; shift production toward medium tanks
-- [ ] Focus **Foster Flying Clubs → Expand Aviation Institutes**
-- [ ] Wait out mud; attack in winter or after spring mud
-- [ ] Aug 1942: **Expand the Red Fleet**, then **Lessons of War** the day Desperate Measures ends; Order 227 offensives
-- [ ] Focus **SMERSH → Barrier Troops → Keep Commissars Organization**
-- [ ] 1943: **PC of the USSR Navy → Reinforce Western Naval Bases → Expand Shipbuilding Plants → Surface Warfare**; dockyards in Leningrad and the Black Sea
-- [ ] Pockets: Baltic → Romania → central Poland → Hungary/Balkans → Germany
-- [ ] Race the Allies to Berlin; puppet Germany at the peace deal
+- [ ] Barbarossa: hold; all fighters over Belarus and the Baltics {#barbarossa-hold-all-fighters}
+- [ ] Focus **Desperate Measures** on day 1, then **An Adaptable Army → Penal Battalions** before winter {#focus-desperate-measures-on-day}
+- [ ] Focus **Development of Tankograd → Merge Tank and Materiel Plants**; shift production toward medium tanks {#focus-development-of-tankograd}
+- [ ] Focus **Foster Flying Clubs → Expand Aviation Institutes** {#focus-foster-flying-clubs-expand}
+- [ ] Wait out mud; attack in winter or after spring mud {#wait-out-mud-attack-in-winter-or}
+- [ ] Aug 1942: **Expand the Red Fleet**, then **Lessons of War** the day Desperate Measures ends; Order 227 offensives {#aug-1942-expand-the-red-fleet}
+- [ ] Focus **SMERSH → Barrier Troops → Keep Commissars Organization** {#focus-smersh-barrier-troops-keep}
+- [ ] 1943: **PC of the USSR Navy → Reinforce Western Naval Bases → Expand Shipbuilding Plants → Surface Warfare**; dockyards in Leningrad and the Black Sea {#1943-pc-of-the-ussr-navy}
+- [ ] Pockets: Baltic → Romania → central Poland → Hungary/Balkans → Germany {#pockets-baltic-romania-central}
+- [ ] Race the Allies to Berlin; puppet Germany at the peace deal {#race-the-allies-to-berlin-puppet}
 
 ### 1944 – 1948: World conquest
 
-- [ ] Focus **The Comintern → Policy of Individual Security → Anti-Capitalist Policies → Approach Germany → Liberation of the European Proletariat** (\~May 1944)
-- [ ] Choose Allies-first or Asia-first (decision table in Phase 6)
-- [ ] Focus **Reinforce Southern Naval Bases → An Oceangoing Navy**; Restoration and Development once at peace with Germany → Fourth Five Year Plan
-- [ ] France, Italy (take Rome), Iberia; low-supply strike groups for the Middle East, Africa and the Balkans
-- [ ] Focus **Advanced Maneuvers → Naval Infantry → Mine Warfare**; train marines; win the Channel air and sea
-- [ ] Invade the UK (\~mid-1945)
-- [ ] Focus **Found the COMECON**, then **Recover Alaska → The Fight For the Pacific → Reinforce Eastern Naval Bases → Expand the Morskaya Aviatsiya**
-- [ ] Focus **The Threat from the Land of the Rising Sun → Prepare a War With Japan → End the Khalkhin Gol Conflict**; invade Japan (\~1946)
-- [ ] Found the Warsaw Pact; invade the US via Alaska and the Pacific (1947–1948)
-- [ ] Soviet Atomic Bomb Project when available; nuke a holdout
-- [ ] Reach 1948
+- [ ] Focus **The Comintern → Policy of Individual Security → Anti-Capitalist Policies → Approach Germany → Liberation of the European Proletariat** (\~May 1944) {#focus-the-comintern-policy-of}
+- [ ] Choose Allies-first or Asia-first (decision table in Phase 6) {#choose-allies-first-or-asia}
+- [ ] Focus **Reinforce Southern Naval Bases → An Oceangoing Navy**; Restoration and Development once at peace with Germany → Fourth Five Year Plan {#focus-reinforce-southern-naval}
+- [ ] France, Italy (take Rome), Iberia; low-supply strike groups for the Middle East, Africa and the Balkans {#france-italy-take-rome-iberia}
+- [ ] Focus **Advanced Maneuvers → Naval Infantry → Mine Warfare**; train marines; win the Channel air and sea {#focus-advanced-maneuvers-naval}
+- [ ] Invade the UK (\~mid-1945) {#invade-the-uk-mid-1945}
+- [ ] Focus **Found the COMECON**, then **Recover Alaska → The Fight For the Pacific → Reinforce Eastern Naval Bases → Expand the Morskaya Aviatsiya** {#focus-found-the-comecon-then}
+- [ ] Focus **The Threat from the Land of the Rising Sun → Prepare a War With Japan → End the Khalkhin Gol Conflict**; invade Japan (\~1946) {#focus-the-threat-from-the-land}
+- [ ] Found the Warsaw Pact; invade the US via Alaska and the Pacific (1947–1948) {#found-the-warsaw-pact-invade-the}
+- [ ] Soviet Atomic Bomb Project when available; nuke a holdout {#soviet-atomic-bomb-project-when}
+- [ ] Reach 1948 {#reach-1948}
 
-## Quick Reference Card
+## Quick Reference Card {#quickref}
+
+See **[Focus Order](#focus)** for the full dated focus list.
 
 The purge chain has two forced 175-day waits: fill them with economy focuses. Paranoia ends with The Bloc of Rights and Trotskyites (\~Mar 1938), the research-slot focus lands \~Sep 1938, the Third Five Year Plan subtree is done by early 1939, and the wall plus the air force are ready by May 1941.
+
+**Political power order**
+
+1. **Day 1: Nikolay Voznesensky** (150 PP): +10% construction speed for civilian factories, infrastructure, railways and refineries.
+2. **Mikhail Kalinin** (150 PP): +15% stability. You start at 25%, with −20% from the Trotskyite Plot? spirit.
+3. **Forge Satisfactory Production Reports** (25 PP) whenever paranoia nears 25 and it's off cooldown.
+4. **After Secure the Administration (−20% law costs):** Partial Mobilization when allowed, then the trade law.
+5. **After National Specialists (−50% industrial concern cost):** Stalingrad Tractor Factory (+10% industrial research speed).
+6. Nikita Khrushchyov (+5% PP gain) if PP is still tight.
+7. Design companies: tank designers, MiG or Yakovlev (fighters), Ilyushin (CAS).
+8. Army: Chief of Army and high command; Shaposhnikov (−10% doctrine cost); Zhukov as a theorist (+15% Mass Assault mastery) once Positive Heroism is done.
+9. Conscription: one step up before 1939, Extensive before June 1941.
+
+**Paranoia:** keep it **under 25**, where no purges happen at all. 25–75 means random small purges; above 75 means Great Purges. [Keep 25 PP banked for the next Forge Reports](#forge-reports-before-paranoia-hits-25).
+
+**Templates**
+
+| Template | Core | Width | Job |
+| --- | --- | --- | --- |
+| Line holder | 9 Inf + 1 Art | \~21 | Hold rivers and forts |
+| Space marine | 9 Inf + 1 Heavy Tank + 2 Art | \~26 | Main line, counterattacks |
+| Breakthrough | 8 Med Tank + 6 Mot/Mech + 1 SPG | \~30 | Encirclements |
+| Mountaineer | 8 Mtn + 1 Art | \~19 | Caucasus, Balkans, Alps |
+| Garrison | 5 Cav + Military Police | 10 | Occupation |
+
+**Key dates**
+
+| When | What |
+| --- | --- |
+| \~3 Apr 1936 | Paranoia event fires |
+| Jul 1936 | Spanish Civil War: send volunteers |
+| \~Sep 1936 | Purge 1; the 175-day wait starts |
+| \~Jul 1937 | Purge 3; the second 175-day wait starts |
+| \~Mar 1938 | The Bloc of Rights and Trotskyites: paranoia removed |
+| 1938 | Lake Khasan border conflict |
+| \~Sep 1938 | +1 research slot (USSR Academy of Sciences); switch construction to military factories |
+| 1939 | Khalkhin Gol border conflict |
+| Aug–Sep 1939 | Molotov–Ribbentrop, eastern Poland |
+| Late 1939 | Baltic ultimatums; Finland refuses → Winter War |
+| \~Oct 1940 | +1 research slot (Leningrad Polytechnical Institute) |
+| Jun 1941 | Barbarossa: Desperate Measures on day 1 |
+| \~Aug 1942 | Desperate Measures spirit ends → Lessons of War, Order 227; navy starts (Expand the Red Fleet) |
+| \~May 1944 | Liberation of the European Proletariat: war goals on the Allies |
+| Early 1945 | Baltic fleet, convoys and marines ready for the UK landing |
+| 1946 | Pacific fleet ready; invade Japan |
+
+## Focus Order {#focus}
 
 **Focus order (priority; \~dates)**
 
@@ -206,54 +197,9 @@ The purge chain has two forced 175-day waits: fill them with economy focuses. Pa
 
 Days are from the patch 1.20.1 focus data; "?" means not confirmed, so dates after those rows are estimates. Germany's historical AI offers Molotov–Ribbentrop through its own focus, so Approach Germany is not needed for the pact.
 
-⚠️ **[Every focus under Third Five Year Plan locks once you are at war with a major.](#mabzcs7qz77.77319)** If you fall behind, do those before the army and air focuses.
+⚠️ **[Every focus under Third Five Year Plan locks once you are at war with a major.](#third-five-year-plan-before-any-war-with-a-major)** If you fall behind, do those before the army and air focuses.
 
-**Political power order**
-
-1. **Day 1: Nikolay Voznesensky** (150 PP): +10% construction speed for civilian factories, infrastructure, railways and refineries.
-2. **Mikhail Kalinin** (150 PP): +15% stability. You start at 25%, with −20% from the Trotskyite Plot? spirit.
-3. **Forge Satisfactory Production Reports** (25 PP) whenever paranoia nears 25 and it's off cooldown.
-4. **After Secure the Administration (−20% law costs):** Partial Mobilization when allowed, then the trade law.
-5. **After National Specialists (−50% industrial concern cost):** Stalingrad Tractor Factory (+10% industrial research speed).
-6. Nikita Khrushchyov (+5% PP gain) if PP is still tight.
-7. Design companies: tank designers, MiG or Yakovlev (fighters), Ilyushin (CAS).
-8. Army: Chief of Army and high command; Shaposhnikov (−10% doctrine cost); Zhukov as a theorist (+15% Mass Assault mastery) once Positive Heroism is done.
-9. Conscription: one step up before 1939, Extensive before June 1941.
-
-**Paranoia:** keep it **under 25**, where no purges happen at all. 25–75 means random small purges; above 75 means Great Purges. [Keep 25 PP banked for the next Forge Reports](#mabzcs7qz77.75818).
-
-**Templates**
-
-| Template | Core | Width | Job |
-| --- | --- | --- | --- |
-| Line holder | 9 Inf + 1 Art | \~21 | Hold rivers and forts |
-| Space marine | 9 Inf + 1 Heavy Tank + 2 Art | \~26 | Main line, counterattacks |
-| Breakthrough | 8 Med Tank + 6 Mot/Mech + 1 SPG | \~30 | Encirclements |
-| Mountaineer | 8 Mtn + 1 Art | \~19 | Caucasus, Balkans, Alps |
-| Garrison | 5 Cav + Military Police | 10 | Occupation |
-
-**Key dates**
-
-| When | What |
-| --- | --- |
-| \~3 Apr 1936 | Paranoia event fires |
-| Jul 1936 | Spanish Civil War: send volunteers |
-| \~Sep 1936 | Purge 1; the 175-day wait starts |
-| \~Jul 1937 | Purge 3; the second 175-day wait starts |
-| \~Mar 1938 | The Bloc of Rights and Trotskyites: paranoia removed |
-| 1938 | Lake Khasan border conflict |
-| \~Sep 1938 | +1 research slot (USSR Academy of Sciences); switch construction to military factories |
-| 1939 | Khalkhin Gol border conflict |
-| Aug–Sep 1939 | Molotov–Ribbentrop, eastern Poland |
-| Late 1939 | Baltic ultimatums; Finland refuses → Winter War |
-| \~Oct 1940 | +1 research slot (Leningrad Polytechnical Institute) |
-| Jun 1941 | Barbarossa: Desperate Measures on day 1 |
-| \~Aug 1942 | Desperate Measures spirit ends → Lessons of War, Order 227; navy starts (Expand the Red Fleet) |
-| \~May 1944 | Liberation of the European Proletariat: war goals on the Allies |
-| Early 1945 | Baltic fleet, convoys and marines ready for the UK landing |
-| 1946 | Pacific fleet ready; invade Japan |
-
-## Research Plan (from the in-game tech tree)
+## Research Plan (from the in-game tech tree) {#research}
 
 Economy techs first, the space-marine heavy tank early, the air pipeline from 1938, and no navy until 1942. Doctrines are not in the research screen any more: they unlock with army XP in the Officer Corps view \[NCNS\].
 
@@ -267,7 +213,7 @@ Economy techs first, the space-marine heavy tank early, the air pipeline from 19
 
 | Period | Industry & construction | Electronics & engineering | Army | Air |
 | --- | --- | --- | --- | --- |
-| 1936 | **Basic Machine Tools → [Dispersed Industry I](#mabzcs7qz77.76772)**; **Construction I → II** | **Electronic Engineering → computing machine** | **Support Weapons I** (a 1918 tech: cheap), **1934 Heavy**, M1934 anti-tank | — (fighters are already unlocked) |
+| 1936 | **Basic Machine Tools → [Dispersed Industry I](#dispersed-industry-not-concentrated)**; **Construction I → II** | **Electronic Engineering → computing machine** | **Support Weapons I** (a 1918 tech: cheap), **1934 Heavy**, M1934 anti-tank | — (fighters are already unlocked) |
 | 1937 | Dispersed Industry II, 1937 machine tools, Excavation I | Radio, Fortification Engineering | Logistics Company I, Field Hospital I, Support Weapons II | Air weaponry upgrades |
 | 1938 | Dispersed III, Construction III, Excavation II | Radar, Land Fort I (1938) | **1938 Medium** (on time), infantry upgrade (1938), Engineers II and Recon II (late 1938) | — |
 | 1939 | Construction IV, 1939 machine tools | Decryption line | PPSh-41 (improved infantry), **122 mm Howitzer** (Artillery II), AA and AT upgrades | **Improved Small Airframe and Engine III** from mid-1939 |
@@ -279,156 +225,156 @@ Economy techs first, the space-marine heavy tank early, the air pipeline from 19
 
 | Tech | Why not now |
 | --- | --- |
-| [All naval techs before 1942](#mabzcs7qz77.79512) | No naval war until after Germany |
+| [All naval techs before 1942](#no-naval-research-until-1942) | No naval war until after Germany |
 | Amphibious Tank, 1941 Light, BA-10 armored car | No role in this army |
 | Basic Large Airframe | No strategic bombing plan |
 | Synthetic oil and rubber techs early | Use the Synthetic Rubber focus and trade; the USSR has its own oil |
 | Paratroopers II, Military Police II, Super-Heavy Tank | Only if you build those units |
 | Engine III or Improved Medium Airframe in 1936 | Years ahead of time: huge penalty |
 
-## Key Decisions Explained
+## Key Decisions Explained {#decisions}
 
 Underlined choices anywhere in the guide link here. Open **Why?** under a decision to see the reasoning.
 
-### Heavy Industry before the purge
+### Heavy Industry before the purge {#heavy-industry-before-the-purge}
 
 - Why?
 
   Paranoia doesn't start until about 3 April 1936, so the first 70 days carry no purge risk. Civilian factories built from the bonus compound for five years. After it, go straight into the Stalin branch.
 
-### Take each purge focus the day it unlocks
+### Take each purge focus the day it unlocks {#take-each-purge-focus-the-day-it-unlocks}
 
 - Why?
 
   Two purge focuses have a 175-day timer (Trotskyist Center after Zinovyevite; The Bloc after The Military Conspiracy). Starting each one the day it unlocks ends paranoia by \~March 1938, the earliest possible. Every week of paranoia risks random purges and costs Forge Reports PP; the timers themselves are filled with economy focuses, so nothing is lost.
 
-### Forge Reports before paranoia hits 25
+### Forge Reports before paranoia hits 25 {#forge-reports-before-paranoia-hits-25}
 
 - Why?
 
   Below 25 no purges happen at all; from 25 the weekly purge roll starts. Forge Reports removes 20 for 25 PP once every 180 days, so use it as paranoia passes \~20. Secure the Administration and The Workers' Dictatorship also lower paranoia, which is why they sit between the purge focuses.
 
-### The Centre, not The Left Opposition
+### The Centre, not The Left Opposition {#the-centre-not-the-left-opposition}
 
 - Why?
 
   The Centre is the Stalin path: it holds the purge chain that ends paranoia and keeps the historical tree. The Left Opposition starts a different political path with civil-war risk.
 
-### Voznesensky first, then Kalinin
+### Voznesensky first, then Kalinin {#voznesensky-first-then-kalinin}
 
 - Why?
 
   Nikolay Voznesensky gives +10% construction speed for civilian factories, infrastructure, railways and refineries: the biggest economy boost available on day 1. Mikhail Kalinin gives +15% stability, which lifts factory output and PP while the Trotskyite Plot? spirit (−15% PP, −20% stability) is active. A PP-gain advisor such as Khrushchyov (+5%) is weaker than either.
 
-### Raise the 25% starting stability
+### Raise the 25% starting stability {#raise-the-25-starting-stability}
 
 - Why?
 
   The USSR starts at 25% stability with the Trotskyite Plot? spirit (−20% stability). Kalinin (+15%) and The Stalin Constitution (+5%) are the quick fixes. The Collectivization Process costs 5% stability, so take Kalinin before it.
 
-### Dispersed Industry, not Concentrated
+### Dispersed Industry, not Concentrated {#dispersed-industry-not-concentrated}
 
 - Why?
 
   Dispersed keeps more production efficiency when you switch designs and lines, which this plan does often (heavy tank designs, T-34s, plane upgrades). Concentrated only pulls ahead on lines that run unchanged for 400+ days. It's a judgement call: Concentrated suits you if you rarely change lines.
 
-### Civilian factories until mid-1938
+### Civilian factories until mid-1938 {#civilian-factories-until-mid-1938}
 
 - Why?
 
   A civilian factory built in 1936 builds several more before 1941. Switching to military factories in mid-1938 still gives them three years to reach full efficiency.
 
-### Third Five Year Plan before any war with a major
+### Third Five Year Plan before any war with a major {#third-five-year-plan-before-any-war-with-a-major}
 
 - Why?
 
   Its subtree locks forever once you're at war with a major. That includes Shift To Armaments Production, Steel Casting Industry and Optimize Production Lines, so all of them come before June 1941.
 
-### The Academy of Sciences path
+### The Academy of Sciences path {#the-academy-of-sciences-path}
 
 - Why?
 
   The USSR Academy of Sciences (70 days) gives +1 research slot and +1% research speed, but needs **both** Develop the Urals and Eastern Development (35 days each, each adds a civilian factory and slot). National Specialists halves industrial concern cost and upgrades the Stalingrad Tractor Factory; Foreign Experts instead gives the Gosproyektstroy concern (+5% factory construction). National Specialists fits the research plan better.
 
-### Lessons of War is a 1942 focus
+### Lessons of War is a 1942 focus {#lessons-of-war-is-a-1942-focus}
 
 - Why?
 
   Lessons of War needs Rehabilitated Military **and** Desperate Measures, and can't start while the Desperate Measures spirit is active. Desperate Measures needs a war with a major and lasts 365 days, so Lessons of War can't come before \~Aug 1942. Until then, offset the purge mastery penalties with Strengthen the Mobilization Plan (+5% mastery gain) and Rehabilitated Military (+15%).
 
-### Cohesion First, not Restore Cossack Units
+### Cohesion First, not Restore Cossack Units {#cohesion-first-not-restore-cossack-units}
 
 - Why?
 
   Cohesion First (35 days) gives The Red Army +5% division organization at the cost of +10% training time. Organization keeps the wall from breaking. Restore Cossack Units only pays off with a cavalry army. Either one unlocks Rehabilitated Military.
 
-### Shift To Armaments Production, not Reorganize the PC of Heavy Industry
+### Shift To Armaments Production, not Reorganize the PC of Heavy Industry {#shift-to-armaments-production-not-reorganize-the}
 
 - Why?
 
   Shift To Armaments Production (35 days): +10% military factory construction, −5% civilian construction, a free military factory in Stalingrad, then **Optimize Production Lines** (+10% factory output, +5% efficiency growth and base). Reorganize the PC of Heavy Industry gives industry and electronics research bonuses, then Industrial Modernization (+5% efficiency cap, +10% retention, 2 civilian factories). With the military switch in late 1938, the +10% factory output wins.
 
-### Improve the Stalin Line, not The Molotov Line
+### Improve the Stalin Line, not The Molotov Line {#improve-the-stalin-line-not-the-molotov-line}
 
 - Why?
 
   Improve the Stalin Line (70 days) builds free land forts across 8 core states: Pskov 6, Nevel 4, Vitebsk three times 4, Minsk 4, Kiev twice 7, Cherkasy 7, Balta-Tiraspol twice 5 and Odessa 5. That's a ready wall from the Baltic lakes to the Black Sea with the Pripyat marshes in the middle, and it protects the *Not a step back!* achievement. The Molotov Line sits on new, open, non-core land with encirclement risk.
 
-### Increase Aircraft Production and Ground Support
+### Increase Aircraft Production and Ground Support {#increase-aircraft-production-and-ground-support}
 
 - Why?
 
   Increase Aircraft Production: −5% production cost for all aircraft and 2× 100% research bonus for light aircraft (fighters and CAS), at +5% accident chance. Intensify Pilot Training Program gives aces and fewer accidents but +10% fuel use and no production bonus. Ground Support adds +10% ground support and 2× 75% research for fighter and CAS models; Long Range Aircraft only helps heavy fighters and bombers you won't build. Both Increase Aircraft Production and Intensify Pilot Training need paranoia gone.
 
-### Policy of Individual Security; Approach Germany optional
+### Policy of Individual Security; Approach Germany optional {#policy-of-individual-security-approach-germany-o}
 
 - Why?
 
   Individual Security keeps you out of an Allied defense pact and opens the war-goal focuses later. Germany's AI offers Molotov–Ribbentrop on its own, so Approach Germany can wait if focus time is short.
 
-### 1934 Heavy tank in 1936
+### 1934 Heavy tank in 1936 {#1934-heavy-tank-in-1936}
 
 - Why?
 
   It's available with no ahead-of-time penalty and unlocks the space-marine heavy tank. A heavy tank line running from 1938 gives every line division its armor by 1941.
 
-### No naval research until 1942
+### No naval research until 1942 {#no-naval-research-until-1942}
 
 - Why?
 
   The navy matters only for the UK, US and Japan after Germany falls. Every naval tech before then takes a slot from industry, tanks or planes.
 
-### Fill the purge waits with economy focuses
+### Fill the purge waits with economy focuses {#fill-the-purge-waits-with-economy-focuses}
 
 - Why?
 
   The waits are 175 days each, about five 35-day or two-and-a-half 70-day focuses. Wait 1 fits Secure the Administration → Socialism in One Country → The Collectivization Process (law discounts, PP, more factories per state). Wait 2 fits Finish the Five Year Plan → Third Five Year Plan → Increase State Reserves, so the economy tree runs in parallel with the purge.
 
-### Mass Assault: subdoctrine picks
+### Mass Assault: subdoctrine picks {#mass-assault-subdoctrine-picks}
 
 - Why?
 
   The USSR starts on Mass Assault, so there's no switch (switching resets land mastery). Defensive Postures (+20% entrenchment) and Mission-Type Tactics (+15 org) make the wall hold. Fire Concentration boosts the line artillery in every space marine, and the artillery track gains mastery 10× faster, so its milestones come quickly. Armored Infantry Support boosts heavy tanks.
 
-### Leningrad Polytechnical Institute before the air chain
+### Leningrad Polytechnical Institute before the air chain {#leningrad-polytechnical-institute-before-the-air}
 
 - Why?
 
   It gives +1 research slot (70 days, needs The Means to Wage War and Military Engineering University). A slot in October 1940 is worth more than finishing Ground Support a couple of months earlier, and it also unlocks the Soviet Atomic Bomb Project.
 
-### Surface Warfare, not Submarine Warfare
+### Surface Warfare, not Submarine Warfare {#surface-warfare-not-submarine-warfare}
 
 - Why?
 
   The navy exists to land troops in the UK, Japan and the US, which needs surface control. Surface Warfare gives −10% screen cost and destroyer research; Submarine Warfare helps raiding, which this plan doesn't need.
 
-### Keep Commissars Organization, not Military Political Advisors
+### Keep Commissars Organization, not Military Political Advisors {#keep-commissars-organization-not-military-politi}
 
 - Why?
 
   Keep Commissars gives +5% division organization and +50 max command power (−10% recovery). Military Political Advisors gives −10% doctrine cost and +0.1 daily command power but −5% organization. Organization matters most in the 1943–1945 offensives.
 
-## Soviet Game Knowledge (verified for 1.20.1)
+## Soviet Game Knowledge (verified for 1.20.1) {#knowledge}
 
 Reference facts from the HOI4 wiki and the patch 1.20.1 focus data. Use this section to check numbers during play.
 
@@ -480,7 +426,30 @@ The four scripted Great Purges come from The Zinovyevite Terrorist Center, The A
 | Iran | Always refuses |
 | Stir the Masses (decision) | 50 PP: drives communism in the target and gives a 90-day war goal to topple its government |
 
-### Mass Assault Doctrine
+### Focus Effects (from in-game tooltips)
+
+| Focus | Days | Needs | Key effect |
+| --- | --- | --- | --- |
+| Strengthen the Mobilization Plan | 35 | — | +5% mobilization speed, +3% recruitable population, +5% land mastery gain |
+| Cohesion First | 35 | Strengthen the Mobilization Plan | +5% division org, +10% training time (excludes Restore Cossack Units) |
+| Rehabilitated Military | 70 | Cohesion First or Restore Cossack Units; paranoia gone | +5% org, +15% land mastery gain, +10% recovery rate, +2% reinforce rate |
+| Military Reorganization | 70 | Rehabilitated Military | While running: −90% army XP gain, −10% org, −15% org regain (can't cancel). Then: −10% infantry and artillery design cost, +50 army XP, +25 command power |
+| Experts in Camouflage | 35 | Military Reorganization | +5% entrenchment speed, +5 max entrenchment, +5% damage reduction against CAS |
+| Desperate Measures | 35 | Strengthen the Mobilization Plan; at war with a major | 365 days: +50% mobilization speed, −10% training time, −10% minimum training; Great Patriotic War decisions |
+| Lessons of War | 35 | Rehabilitated Military and Desperate Measures; Desperate Measures spirit expired | +5% org, +10% army XP, −25% experienced losses, +15% land mastery; Order 227; removes Cowed by Stalin |
+| Found the PCDI | 35 | — | −20% civilian-to-military conversion cost, +5% efficiency cap, −10% efficiency retention, −5% efficiency growth |
+| PC of Mechanical Engineering | 70 | Found the PCDI; Moscow | +5% efficiency cap, −5% growth, 2× 100% truck and infantry weapon research, +2 military factories in Moscow |
+| Military Engineering University | 35 | Found the PCDI and Strengthen the Mobilization Plan | +5% max entrenchment, +5% land and coastal fort construction speed |
+| Improve the Stalin Line | 70 | Military Engineering University | Free forts in 8 states (see the line section); excludes The Molotov Line |
+| Transpolar Flights | 35 | — | +50 air XP |
+| Expand the Aircraft Industry | 70 | Transpolar Flights | −25% aircraft designer cost; Zlatoust +2 military factories, +2 air bases |
+| Increase Aircraft Production | 70 | Expand the Aircraft Industry; paranoia gone | −5% aircraft cost, 2× 100% light aircraft research, +5% accidents |
+| Ground Support | 70 | Increase Aircraft Production or Intensify Pilot Training | +10% ground support, 2× 75% fighter and CAS research |
+| Raskova's Aviation Group | 70 | Women in Aviation; at war with a major | Night bonuses and three regiments in Moscow |
+
+Still to check in game: Expand the Agitprop and the rest of the Addressing Internal Affairs branch (they appear later in the game).
+
+## Mass Assault Doctrine {#massassault}
 
 The USSR starts on Mass Assault: keep it, because switching grand doctrine resets land mastery. Doctrines unlock with army XP and mastery in the Officer Corps view, not research.
 
@@ -506,30 +475,9 @@ Each subdoctrine costs 120 army XP for the USSR (base 100, +20% from Politicized
 
 Mastery rates per track: infantry 1.0×, artillery and support 10.0×, armor 4.0×, operations 0.7×. Each milestone needs 100 mastery. Spain, Lake Khasan and Khalkhin Gol are your early mastery sources.
 
-### Focus Effects (from in-game tooltips)
+Why these picks: **[Mass Assault: subdoctrine picks](#mass-assault-subdoctrine-picks)**
 
-| Focus | Days | Needs | Key effect |
-| --- | --- | --- | --- |
-| Strengthen the Mobilization Plan | 35 | — | +5% mobilization speed, +3% recruitable population, +5% land mastery gain |
-| Cohesion First | 35 | Strengthen the Mobilization Plan | +5% division org, +10% training time (excludes Restore Cossack Units) |
-| Rehabilitated Military | 70 | Cohesion First or Restore Cossack Units; paranoia gone | +5% org, +15% land mastery gain, +10% recovery rate, +2% reinforce rate |
-| Military Reorganization | 70 | Rehabilitated Military | While running: −90% army XP gain, −10% org, −15% org regain (can't cancel). Then: −10% infantry and artillery design cost, +50 army XP, +25 command power |
-| Experts in Camouflage | 35 | Military Reorganization | +5% entrenchment speed, +5 max entrenchment, +5% damage reduction against CAS |
-| Desperate Measures | 35 | Strengthen the Mobilization Plan; at war with a major | 365 days: +50% mobilization speed, −10% training time, −10% minimum training; Great Patriotic War decisions |
-| Lessons of War | 35 | Rehabilitated Military and Desperate Measures; Desperate Measures spirit expired | +5% org, +10% army XP, −25% experienced losses, +15% land mastery; Order 227; removes Cowed by Stalin |
-| Found the PCDI | 35 | — | −20% civilian-to-military conversion cost, +5% efficiency cap, −10% efficiency retention, −5% efficiency growth |
-| PC of Mechanical Engineering | 70 | Found the PCDI; Moscow | +5% efficiency cap, −5% growth, 2× 100% truck and infantry weapon research, +2 military factories in Moscow |
-| Military Engineering University | 35 | Found the PCDI and Strengthen the Mobilization Plan | +5% max entrenchment, +5% land and coastal fort construction speed |
-| Improve the Stalin Line | 70 | Military Engineering University | Free forts in 8 states (see the line section); excludes The Molotov Line |
-| Transpolar Flights | 35 | — | +50 air XP |
-| Expand the Aircraft Industry | 70 | Transpolar Flights | −25% aircraft designer cost; Zlatoust +2 military factories, +2 air bases |
-| Increase Aircraft Production | 70 | Expand the Aircraft Industry; paranoia gone | −5% aircraft cost, 2× 100% light aircraft research, +5% accidents |
-| Ground Support | 70 | Increase Aircraft Production or Intensify Pilot Training | +10% ground support, 2× 75% fighter and CAS research |
-| Raskova's Aviation Group | 70 | Women in Aviation; at war with a major | Night bonuses and three regiments in Moscow |
-
-Still to check in game: Expand the Agitprop and the rest of the Addressing Internal Affairs branch (they appear later in the game).
-
-## Phase 1: Jan–Aug 1936 — Industry Start and the Road to the Purge
+## Phase 1: Jan–Aug 1936 — Industry Start and the Road to the Purge {#phase1}
 
 **Goal:** two industry focuses for civilian factories, then open the Stalin branch so the purge chain is ready when paranoia arrives.
 
@@ -548,7 +496,9 @@ Still to check in game: Expand the Agitprop and the rest of the Addressing Inter
 | Jul 1936 | Spanish Civil War: send volunteers (playbook below) | Military | Army XP, generals, Mass Assault mastery |
 | \~Jul | **Focus: The Zinovyevite Terrorist Center** (35 days) | Focus | Purge 1 (+30 paranoia, scripted purge); starts the 175-day timer for purge 2 |
 
-### Spanish Civil War Playbook (Jul 1936–1939)
+[Spanish Civil War playbook →](#scw)
+
+## Spanish Civil War Playbook (Jul 1936–1939) {#scw}
 
 Use Spain as a free training ground: army XP, battle-hardened generals, doctrine mastery and plane aces, at a small cost in manpower and guns.
 
@@ -567,9 +517,9 @@ Use Spain as a free training ground: army XP, battle-hardened generals, doctrine
 
 ⚠️ Don't send generals or divisions you'll need during the purge focuses: the purges can remove generals wherever they are.
 
-## Phase 2: Sep 1936–Sep 1938 — The Purge Chain, Then the Economy Focuses
+## Phase 2: Sep 1936–Sep 1938 — The Purge Chain, Then the Economy Focuses {#phase2}
 
-**Goal:** [run the purge chain back to back](#mabzcs7qz77.75502) while keeping paranoia under 50, then go straight into the economy focuses: Third Five Year Plan and the research focuses.
+**Goal:** [run the purge chain back to back](#take-each-purge-focus-the-day-it-unlocks) while keeping paranoia under 50, then go straight into the economy focuses: Third Five Year Plan and the research focuses.
 
 **Paranoia rules**
 
@@ -603,7 +553,7 @@ Use Spain as a free training ground: army XP, battle-hardened generals, doctrine
 | \~Jan 1938 | **The Bloc of Rights and Trotskyites** | Focus | Purge 4; paranoia removed (\~Mar 1938) |
 | \~Mar 1938 | **National Specialists → Develop the Urals → Eastern Development → The USSR Academy of Sciences** | Focus | −50% concern cost, factories in the Urals and Far East, **+1 research slot** (\~Sep 1938) |
 
-## Phase 3: Sep 1938–Aug 1939 — Military Switch, Lessons of War, Border Wars
+## Phase 3: Sep 1938–Aug 1939 — Military Switch, Lessons of War, Border Wars {#phase3}
 
 **Goal:** lock in the Third Five Year Plan, switch to military factories, set up Molotov–Ribbentrop, and beat Japan in the border clashes.
 
@@ -624,7 +574,7 @@ Use Spain as a free training ground: army XP, battle-hardened generals, doctrine
 
 **Production targets by mid-1939:** the current army fully equipped, 2 heavy tank lines, 3+ fighter lines, 1–2 CAS lines.
 
-## Phase 4: Sep 1939–Jun 1941 — Expand, Then Build the Wall
+## Phase 4: Sep 1939–Jun 1941 — Expand, Then Build the Wall {#phase4}
 
 **Goal:** take Poland, the Baltics, Bessarabia and Finland cheaply, finish the Third FYP subtree, then dig in before June 1941.
 
@@ -645,7 +595,7 @@ Use Spain as a free training ground: army XP, battle-hardened generals, doctrine
 
 **Targets by June 1941:** 200+ military factories, the full front plus a tank reserve, 1,500+ fighters and 600+ CAS. What matters is more fighters over Belarus than Germany has.
 
-## Division Templates and Upgrade Timing
+## Division Templates and Upgrade Timing {#templates}
 
 Use line artillery, not support artillery (1.19.3 nerf). Widths are approximate; aim for 20–30 and stay consistent along a front.
 
@@ -669,7 +619,7 @@ Use line artillery, not support artillery (1.19.3 nerf). Widths are approximate;
 5. **Spring 1941:** ⚠️ **Freeze template changes 2 months before June 1941.** Any change then leaves divisions under-equipped when Germany attacks.
 6. **1942 onward:** Grow breakthrough divisions toward 30–40 width as medium tank lines expand. Update the tank design whenever a new gun or armor tech comes in.
 
-## Template Library: Every Military Situation
+## Template Library: Every Military Situation {#library}
 
 One template for each job. Use line artillery, not support artillery (1.19.3). Widths are approximate. Supply cost: infantry, mountain and cavalry are cheap; artillery is moderate; tanks and motorized units are expensive.
 
@@ -693,7 +643,7 @@ One template for each job. Use line artillery, not support artillery (1.19.3). W
 | Far East / coast screen | 6 Inf | Engineers | \~12 | Cheap tile holders for quiet fronts |
 | Garrison / anti-partisan | 5 Cavalry | Military Police | 10 | Occupation \[LaR\] |
 
-### Late-Game Low-Supply Strike Group
+### Late-Game Low-Supply Strike Group {#low-supply-strike-group}
 
 Use it for small late-game campaigns where supply is thin: Africa, the Middle East, Iran and India, inner China, Scandinavia, the Balkans and islands. It hits hard for its supply cost, so 6–10 divisions can finish a minor war while the tanks refit.
 
@@ -714,7 +664,7 @@ Use it for small late-game campaigns where supply is thin: Africa, the Middle Ea
 4. Attack along roads and rail; take ports and VPs that feed supply forward.
 5. Rotate home when the campaign ends; keep the template for the next one.
 
-## Construction and Production Priorities
+## Construction and Production Priorities {#construction}
 
 Build civilian factories until mid-1938, then military factories, then the wall. Never let a production line sit idle or switch it without reason: production efficiency builds up over time.
 
@@ -749,7 +699,7 @@ Build civilian factories until mid-1938, then military factories, then the wall.
 - Update designs \[NSB/BBA\] between production runs, not mid-war, unless the new design is a big jump.
 - Resources: the USSR covers most of its steel, oil and chrome. Rubber is the gap: use the Synthetic Rubber focus, synthetic refineries, or imports.
 
-## Officer Corps and Generals
+## Officer Corps and Generals {#officers}
 
 You start with the five first Marshals of the Soviet Union; expect several to be removed by the purge focuses. Don't spend XP on characters until The Military Conspiracy and The Bloc of Rights and Trotskyites are done.
 
@@ -783,7 +733,7 @@ You start with the five first Marshals of the Soviet Union; expect several to be
 - Use army XP on templates and designs first, then spirits or traits, then new generals.
 - Rotate tired armies off the line; a general loses nothing by switching armies.
 
-## Defensive Line and Supply
+## Defensive Line and Supply {#defense}
 
 Take **Improve the Stalin Line** and hold the pre-1939 border as the main wall, with the 1939–1940 gains as a screening zone. That keeps every core state behind the wall, so it also lines up with *Not a step back!*. The Daugava–Dnieper river line is the pre-planned fallback.
 
@@ -811,15 +761,15 @@ After the line focus, take **Impregnable Forts**, then **The Defense of Moscow**
 
 **Supply checklist**
 
-- [ ] Supply hubs behind each main sector (Riga, Minsk, Smolensk, Kiev areas) with rail links to them
-- [ ] Railways upgraded to level 2–3 on the main lines to Moscow and Kiev
-- [ ] Motorized supply on hubs at the front once trucks are stockpiled
-- [ ] Infrastructure upgrades in states behind the line, so supply reaches the front
-- [ ] Railway guns and trains in production by 1940
+- [ ] Supply hubs behind each main sector (Riga, Minsk, Smolensk, Kiev areas) with rail links to them {#line-supply-hubs-behind-each-main}
+- [ ] Railways upgraded to level 2–3 on the main lines to Moscow and Kiev {#line-railways-upgraded-to-level-2-3}
+- [ ] Motorized supply on hubs at the front once trucks are stockpiled {#line-motorized-supply-on-hubs-at-the}
+- [ ] Infrastructure upgrades in states behind the line, so supply reaches the front {#line-infrastructure-upgrades-in}
+- [ ] Railway guns and trains in production by 1940 {#line-railway-guns-and-trains-in}
 
 Set a fallback line on the river and order it only if a sector starts losing. Never let a pocket form: retreat early.
 
-## Air Force and Intelligence
+## Air Force and Intelligence {#air}
 
 Win air superiority over your own line first, where your AA and radar help, then push it forward ahead of the tanks.
 
@@ -833,7 +783,7 @@ Win air superiority over your own line first, where your AA and radar help, then
 
 **Wings:** 100 planes per fighter wing, 100 per CAS wing. Fighters on Air Superiority, CAS on Close Air Support for the sector under attack.
 
-**Air focuses (all from the Transpolar Flights branch):** Transpolar Flights (35 days, +50 air XP) → Expand the Aircraft Industry (70: −25% aircraft designer cost, +2 military factories and 2 air bases in Zlatoust) → **Increase Aircraft Production** (70: −5% cost for all aircraft, 2× 100% light aircraft research; [not Intensify Pilot Training Program](#mabzcs7qz77.78827)) → **Ground Support** (70: +10% ground support, 2× 75% fighter and CAS research; not Long Range Aircraft). After Barbarossa: Foster Flying Clubs and Expand Aviation Institutes (each −25% air accidents), then Modernize Aircraft Facilities (+5% agility and range) and The Modern War in the Skies (+10% air mission efficiency).
+**Air focuses (all from the Transpolar Flights branch):** Transpolar Flights (35 days, +50 air XP) → Expand the Aircraft Industry (70: −25% aircraft designer cost, +2 military factories and 2 air bases in Zlatoust) → **Increase Aircraft Production** (70: −5% cost for all aircraft, 2× 100% light aircraft research; [not Intensify Pilot Training Program](#increase-aircraft-production-and-ground-support)) → **Ground Support** (70: +10% ground support, 2× 75% fighter and CAS research; not Long Range Aircraft). After Barbarossa: Foster Flying Clubs and Expand Aviation Institutes (each −25% air accidents), then Modernize Aircraft Facilities (+5% agility and range) and The Modern War in the Skies (+10% air mission efficiency).
 
 **Order of air zones**
 
@@ -856,7 +806,7 @@ Build radar in the states behind each zone and AA on the main airbases.
 | 1942 onward | Build collaboration in your next targets (Turkey, Iran, Balkan states) | Optional: a collaboration government on a minor saves troops |
 | After the war in Europe | Decrypt the UK and the US | Before the Allied war |
 
-## Phase 5: Jun 1941–1943 — Hold, Win the Air, Then Encircle
+## Phase 5: Jun 1941–1943 — Hold, Win the Air, Then Encircle {#phase5}
 
 **Goal:** let Germany break itself on the wall, win the air, then cut off and destroy Axis armies pocket by pocket.
 
@@ -887,11 +837,11 @@ Build radar in the states behind each zone and AA on the main airbases.
 
 For each pocket, use tank divisions for the breakthrough and infantry to fill behind them. Put CAS over the breakthrough sector and close every pocket before pushing deeper.
 
-## Phase 6: Decision Branch — Allies First or China/Japan First
+## Phase 6: 1944–1948 — Allies First or China/Japan First {#phase6}
 
 The default is **Allies first in Europe**, while your army is already mobilized there. Switch to Asia first only if the Allies are too strong on land or you can't reach them.
 
-Navy timing for both branches: [Navy Plan](#mabzcs7qz77.130431).
+Navy timing for both branches: [Navy Plan](#navy).
 
 | If… | Then… |
 | --- | --- |
@@ -930,7 +880,7 @@ Navy timing for both branches: [Navy Plan](#mabzcs7qz77.130431).
 | Japan, China | The Threat from the Land of the Rising Sun → **Prepare a War with Japan**; Intervention in China / Spheres of Influence in China | Asia-first |
 | Puppets | Development Aid for Eastern Allies; The Comintern faction | Keep conquered states as puppets for the achievements below |
 
-## Navy Plan: When to Start and Deadlines
+## Navy Plan: When to Start and Deadlines {#navy}
 
 Start the navy in **August 1942**, not earlier: before that every slot and factory goes to the German war. A fleet able to cover the UK landing is due by **early 1945**, the Pacific fleet by **1946**. Ship ratios and convoy counts below are estimates; the focus effects are from the patch 1.20.1 focus data.
 
@@ -962,7 +912,7 @@ Start the navy in **August 1942**, not earlier: before that every slot and facto
 
 **Asia-first variant:** move Recover Alaska → The Fight For the Pacific → Reinforce Eastern Naval Bases, and the Japan focuses, ahead of Liberation of the European Proletariat (into 1944). Japan's fleet then sets the deadline instead of the Channel.
 
-## Achievements Along the Way
+## Achievements Along the Way {#achievements}
 
 This run can pick up about 15 easy and medium achievements without changing the plan. You need Ironman, a 1936 start and no mods. Difficulty is my rating for this run; check off each one as you go.
 
@@ -989,7 +939,7 @@ This run can pick up about 15 easy and medium achievements without changing the 
 
 **Stretch goal (hard):** *Not a step back!*: never lose a core territory to anyone before 1945. Holding the Stalin Line makes it possible; one breakthrough ends it.
 
-## Warnings and Triggers
+## Warnings and Triggers {#warnings}
 
 | Watch for | What goes wrong | Fix |
 | --- | --- | --- |
@@ -1005,7 +955,7 @@ This run can pick up about 15 easy and medium achievements without changing the 
 | Outrunning supply | Attacks stall, divisions lose org | Build hubs and repair rail as you advance |
 | Too many plane lines too late | Lose the air war in summer 1941 | Start fighter production in 1938 |
 
-## Sources and Credits
+## Sources and Credits {#sources}
 
 **Creator and community links (checked 5 Dec 2026):** Bitt3rSteel's video *Building the Ultimate Soviet Union in 2026* (6 Jun 2026) keeps its focus and research order in linked Google Sheets that the page doesn't show, and YouTube blocked transcript access, so its order isn't in this guide. The segl channel page loaded but listed no videos. Reddit blocks automated access, and the Paradox forum returned only a browser-check page. The Steam hub confirmed patch 1.20.1 (26 Nov 2026) and listed no Soviet guides.
 
