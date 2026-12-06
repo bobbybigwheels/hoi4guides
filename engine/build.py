@@ -67,6 +67,7 @@ class Guide:
         self.meta = json.loads((self.dir / "guide.json").read_text(encoding="utf-8"))
         self.md = (self.dir / "guide.md").read_text(encoding="utf-8")
         self.errors, self.ids, self.routes = [], {}, {}
+        self.tracked = {}  # id of every tickable step or row -> {h: label html, plan: planned month or None}
         self.sections = self.split_sections()
 
     # ---- problems --------------------------------------------------------
@@ -158,7 +159,9 @@ class Guide:
             self.err(f"tracked item in '{where}' has no {{#id}}: {text[:60]}")
             iid = "missing-" + slugify(text)
         self.claim(iid, where)
-        return {"id": iid, "h": self.inline(text.strip())}
+        it = {"id": iid, "h": self.inline(text.strip())}
+        self.tracked[iid] = {"h": it["h"], "plan": None}
+        return it
 
     @staticmethod
     def unverified(cell_html):
@@ -175,15 +178,38 @@ class Guide:
             elif ln.startswith("### "):
                 out.append({"t": "h", "h": self.inline(take_id(ln[4:].strip())[0].strip())})
                 i += 1
+            elif ln.startswith("::: branch "):
+                parts = ln.split()
+                group, key = (parts[2], parts[3]) if len(parts) == 4 else (None, None)
+                br = self.meta.get("branches", {}).get(group, {})
+                if key not in br.get("options", {}):
+                    self.err(f"'{ln}' names a branch that guide.json does not define")
+                end = next((k for k in range(i + 1, len(lines)) if lines[k].strip() == ":::"), None)
+                if end is None:
+                    self.err(f"'{ln}' has no closing ':::'")
+                    end = len(lines)
+                out.append({"t": "branch", "group": group, "key": key, "blocks": self.blocks(lines[i + 1:end], where)})
+                i = end + 1
             elif ln.startswith("|"):
-                rows = []
+                rows, ids = [], []
                 while i < len(lines) and lines[i].startswith("|"):
                     cells = [c.strip() for c in re.split(r"(?<!\\)\|", lines[i].strip())[1:-1]]
                     if not all(re.fullmatch(r":?-{3,}:?", c) for c in cells):
+                        cells[0], rid = take_id(cells[0])
+                        cells[0] = cells[0].strip()
+                        if rid:
+                            self.claim(rid, where)
                         rows.append(cells)
+                        ids.append(rid)
                     i += 1
-                out.append({"t": "table", "head": [self.inline(c) for c in rows[0]],
-                            "rows": [[self.unverified(self.inline(c)) for c in r] for r in rows[1:]], "raw": rows})
+                tb = {"t": "table", "head": [self.inline(c) for c in rows[0]],
+                      "rows": [[self.unverified(self.inline(c)) for c in r] for r in rows[1:]], "raw": rows}
+                if any(ids[1:]):
+                    tb["ids"] = ids[1:]
+                    for rid, raw, row in zip(ids[1:], rows[1:], tb["rows"]):
+                        if rid:
+                            self.tracked[rid] = {"h": row[1] if len(row) > 1 else row[0], "plan": (parse_range(raw[0]) or [None, None])[1]}
+                out.append(tb)
             elif is_check(ln):
                 items = []
                 while i < len(lines) and is_check(lines[i]):
@@ -214,7 +240,9 @@ class Guide:
                     self.err(f"step group has no date range: {title}")
                 groups.append({"id": "y%d" % len(groups), "title": self.inline(title), "range": rng, "items": []})
             elif ln.startswith(("- [ ] ", "- [x] ")) and groups:
-                groups[-1]["items"].append(self.item(ln[6:], sec["id"]))
+                it = self.item(ln[6:], sec["id"])
+                self.tracked[it["id"]]["plan"] = groups[-1]["range"][1] if groups[-1]["range"] else None
+                groups[-1]["items"].append(it)
             elif ln.strip() and not ln.startswith("- "):
                 intro.append(ln)
         return groups, self.blocks(intro, sec["id"])
@@ -232,11 +260,14 @@ class Guide:
             self.err("focus table needs Focus, Days and Done columns")
             return []
         plan = []
-        for raw, row in zip(table["raw"][1:], table["rows"]):
+        for k, (raw, row) in enumerate(zip(table["raw"][1:], table["rows"])):
             rng = parse_range(raw[done])
+            rid = table.get("ids", [None] * len(table["rows"]))[k]
+            if rid and rng:
+                self.tracked[rid]["plan"] = rng[1]
             if rng and not raw[0].strip().startswith("Opt"):
                 plan.append({"n": strip_tags(row[0]), "focus": row[fc], "days": row[dc], "done": row[done],
-                             "start": rng[0], "end": rng[1]})
+                             "start": rng[0], "end": rng[1], "id": rid})
         return plan
 
     def decisions(self, sec):
@@ -349,6 +380,7 @@ class Guide:
                         key_dates.append({"when": row[0], "what": row[1], "r": rng})
             if role:
                 sec["kind"] = role
+            sec["group"] = sc.get("group", "reference")
             data["sections"].append(sec)
 
         # Timeline for the Now card: key dates, then every ⚠️ row of a phase's Date table.
@@ -356,19 +388,46 @@ class Guide:
         for p in data["phases"]:
             for b in p["blocks"]:
                 if b["t"] == "table" and strip_tags(b["head"][0]).startswith("Date"):
-                    for raw, row in zip(b["raw"][1:], b["rows"]):
+                    for k, (raw, row) in enumerate(zip(b["raw"][1:], b["rows"])):
                         if "⚠️" in raw[0] + raw[1]:
                             rng = parse_range(raw[0])
                             if rng:
-                                timeline.append({"when": row[0], "what": row[1], "r": rng})
+                                timeline.append({"when": row[0], "what": row[1], "r": rng, "id": b.get("ids", [None] * len(b["rows"]))[k]})
         data["timeline"] = sorted(timeline, key=lambda t: t["r"][0])
         self.check_dates(data)
-        for b in [b for s in data["sections"] for b in s["blocks"]] + [b for p in data["phases"] for b in p["blocks"]]:
+        def walk(blocks):
+            for b in blocks:
+                yield b
+                yield from walk(b.get("blocks", []))
+        for b in walk([b for s in data["sections"] for b in s["blocks"]] + [b for p in data["phases"] for b in p["blocks"]]):
             b.pop("raw", None)
         for b in data["setup"]:
             b.pop("raw", None)
         data["search"] = self.search_index(data)
+        data["plan"] = {k: v["plan"] for k, v in self.tracked.items() if v["plan"] is not None}
+        data["branches"] = {g: {"title": b["title"], "options": b["options"]} for g, b in m.get("branches", {}).items()}
+        data["trackers"] = self.trackers()
         return data
+
+    def trackers(self):
+        """Cooldowns (a decision usable every N days) and counters (count up to a target)."""
+        out = []
+        for t in self.meta.get("trackers", []):
+            if t.get("kind") not in ("cooldown", "counter"):
+                self.err(f"tracker '{t.get('id')}' needs kind cooldown or counter")
+                continue
+            self.claim(t["id"], "tracker")
+            x = {"id": t["id"], "kind": t["kind"], "title": self.inline(t["title"]), "note": self.inline(t.get("note", ""))}
+            for k in ("from", "until"):
+                if k in t:
+                    x[k] = parse_range(t[k])[0 if k == "from" else 1]
+            if t["kind"] == "cooldown":
+                x["months"] = max(1, round(t["days"] / 30))
+                x["days"] = t["days"]
+            else:
+                x["target"] = t["target"]
+            out.append(x)
+        return out
 
     def check_dates(self, data):
         y0, y1 = self.meta["years"]
@@ -383,6 +442,8 @@ class Guide:
         def text(blocks):
             out = []
             for b in blocks:
+                if b["t"] == "branch":
+                    out.append(text(b["blocks"]))
                 if "h" in b:
                     out.append(strip_tags(b["h"]))
                 for it in b.get("items", []):

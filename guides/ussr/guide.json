@@ -3,7 +3,7 @@
  "title": "USSR 1936 Campaign Companion",
  "shortTitle": "USSR 1936 Companion",
  "subtitle": "Stalin · historical path · Mass Assault · Regular · Ironman",
- "version": "v1.1.2",
+ "version": "v1.2.0",
  "patch": "1.20.1",
  "built": "2026-12-06",
  "years": [
@@ -16,7 +16,8 @@
    "id": "steps",
    "role": "steps",
    "title": "Step-by-Step",
-   "short": "Full playthrough checklist"
+   "short": "Full playthrough checklist",
+   "group": "play"
   },
   {
    "id": "quickref",
@@ -28,7 +29,8 @@
    "id": "focus",
    "role": "focus",
    "title": "Focus Order",
-   "short": "Every focus with days and dates"
+   "short": "Every focus with days and dates",
+   "group": "play"
   },
   {
    "id": "research",
@@ -39,7 +41,8 @@
    "id": "decisions",
    "role": "decisions",
    "title": "Key Decisions",
-   "short": "Tap Why? for the reasoning"
+   "short": "Tap Why? for the reasoning",
+   "group": "play"
   },
   {
    "id": "phases",
@@ -53,7 +56,8 @@
     "phase4",
     "phase5",
     "phase6"
-   ]
+   ],
+   "group": "play"
   },
   {
    "id": "scw",
@@ -109,7 +113,9 @@
   {
    "id": "achievements",
    "title": "Achievements",
-   "short": "Easy and medium achievements by date"
+   "short": "Easy and medium achievements by date",
+   "group": "play",
+   "role": "achievements"
   },
   {
    "id": "warnings",
@@ -315,6 +321,34 @@
      "text": "On plan, The Bloc of Rights and Trotskyites removed paranoia (~Mar 1938)."
     }
    ]
+  }
+ ],
+ "branches": {
+  "latewar": {
+   "title": "Late-war order",
+   "options": {
+    "allies": "Allies first",
+    "asia": "Asia first"
+   }
+  }
+ },
+ "trackers": [
+  {
+   "id": "forge",
+   "kind": "cooldown",
+   "title": "[Forge Satisfactory Production Reports](#forge-reports-before-paranoia-hits-25)",
+   "days": 180,
+   "from": "Apr 1936",
+   "until": "Mar 1938",
+   "note": "25 PP, −20 paranoia. Not needed once paranoia is removed (~Mar 1938)."
+  },
+  {
+   "id": "propaganda",
+   "kind": "counter",
+   "title": "Propaganda campaigns for *Just proper gander*",
+   "target": 30,
+   "until": "Dec 1944",
+   "note": "30 before 1945; about 4 a year from 1936."
   }
  ],
  "legacy": {
