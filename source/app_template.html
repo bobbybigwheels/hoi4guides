@@ -149,13 +149,15 @@ html[data-mode="mobile"] .spec{grid-template-columns:1fr}
 .links a{margin-right:8px}
 /* ---------- toast + recent ---------- */
 #toast{position:fixed;left:50%;bottom:calc(var(--bottom) + 14px);transform:translateX(-50%);background:#0f1011;border:1px solid var(--gold);color:var(--text);
-  border-radius:10px;padding:8px 8px 8px 14px;display:none;align-items:center;gap:12px;z-index:20;box-shadow:0 6px 20px rgba(0,0,0,.5);max-width:92vw}
+  border-radius:10px;padding:8px 8px 8px 14px;display:none;align-items:center;gap:12px;z-index:20;box-shadow:0 6px 20px rgba(0,0,0,.5);width:max-content;max-width:92vw}
 #toast.show{display:flex}
 #toast button{min-height:var(--tap);padding:0 14px;border-radius:8px;border:1px solid var(--gold);background:var(--gold);color:#1a1b1e;font-weight:700}
 .recent .ri{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:6px 0;border-top:1px solid var(--line)}
 .recent .ri:first-of-type{border-top:0}
 .recent .ri span{color:var(--muted)}
 .undo{min-height:var(--tap);padding:0 12px;border-radius:8px;border:1px solid var(--gold);background:transparent;color:var(--gold);flex:none}
+.daterow,.daterow .row{flex-wrap:nowrap}
+[data-mode=mobile] .dlab{display:none}
 .stepper{min-width:var(--tap);height:var(--tap);border-radius:8px;border:1px solid var(--line);background:var(--panel2)}
 kbd{background:var(--panel2);border:1px solid var(--line);border-radius:4px;padding:0 6px;font-size:.9em}
 
@@ -295,7 +297,7 @@ function currentGroup() {
 }
 
 /* ---------- Now card ---------- */
-function nowCard(full) {
+function nowCard() {
   const n = nowIdx(), ph = activePhase();
   const plan = DATA.focusPlan.filter(f => f.end >= n);
   const next = plan[0], after = plan[1];
@@ -313,8 +315,8 @@ function nowCard(full) {
   const monthOpts = MONTHS.map((m, i) => `<option value="${i}"${i === state.date.m ? " selected" : ""}>${m}</option>`).join("");
   return `<div class="card now">
     <h4>Now · ${fmtIdx(n)}</h4>
-    <div class="row" style="margin-bottom:8px">
-      <button class="stepper" data-step="-1" title="Previous month ( [ )" aria-label="Previous month">◀</button><label class="row">Date <select id="dm" aria-label="Month">${monthOpts}</select><select id="dy" aria-label="Year">${yearOpts.join("")}</select></label><button class="stepper" data-step="1" title="Next month ( ] )" aria-label="Next month">▶</button>
+    <div class="row daterow" style="margin-bottom:8px">
+      <button class="stepper" data-step="-1" title="Previous month ( [ )" aria-label="Previous month">◀</button><label class="row"><span class="dlab">Date</span> <select id="dm" aria-label="Month">${monthOpts}</select><select id="dy" aria-label="Year">${yearOpts.join("")}</select></label><button class="stepper" data-step="1" title="Next month ( ] )" aria-label="Next month">▶</button>
     </div>
     <a class="phase" href="#/phases/${ph.n}">▶ ${ph.title}: ${ph.sub} <span>(${esc(ph.dates)})</span></a>
     ${next ? `<div class="kv"><span class="k">Next focus</span><span>${next.focus} <span class="sub">· ${next.days} days · done ~${esc(next.done.replace(/<[^>]+>/g,""))}</span></span></div>` : ""}
@@ -324,7 +326,6 @@ function nowCard(full) {
     ${overdue ? `<p class="sub"><a href="#/s/steps">${overdue} earlier step${overdue > 1 ? "s" : ""} not ticked</a></p>` : ""}
     <div class="kv"><span class="k">Next 3 months</span><span>${warns.length ? "" : "No timing-critical items."}</span></div>
     ${warns.length ? `<ul>${warns.map(w => `<li><span class="warn">⚠️</span> <b>${w.when}</b>: ${w.what}</li>`).join("")}</ul>` : ""}
-    ${full ? "" : ""}
   </div>`;
 }
 function paranoiaCard() {
@@ -425,7 +426,7 @@ function homeScreen() {
     <div class="grid">${btns}</div>` };
 }
 function nowScreen() {
-  return { crumbs: [["Now", "#/now"]], html: `<h2 tabindex="-1">Now</h2><p class="sub">Set the in-game date; the card follows the plan.</p>${nowCard(true)}${recentCard()}${paranoiaCard()}` };
+  return { crumbs: [["Now", "#/now"]], html: `<h2 tabindex="-1">Now</h2><p class="sub">Set the in-game date; the card follows the plan.</p>${nowCard()}${recentCard()}${paranoiaCard()}` };
 }
 function searchScreen() {
   return { crumbs: [["Search", "#/search"]], html: `<h2 tabindex="-1">Search</h2><div class="card">${searchBox()}</div>` };
@@ -587,7 +588,9 @@ function setTick(id, on) {
   save();
 }
 function showToast(id) {
-  $("#toastMsg").textContent = "Step done";
+  const tmp = document.createElement("div"); tmp.innerHTML = ITEMS[id] || "";
+  const txt = tmp.textContent.trim();
+  $("#toastMsg").textContent = "Done: " + (txt.length > 60 ? txt.slice(0, 57) + "…" : txt);
   $("#toastUndo").dataset.undo = id;
   $("#toast").classList.add("show");
   clearTimeout(toastTimer);

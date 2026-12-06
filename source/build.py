@@ -6,9 +6,9 @@ The template holds the app shell; this script only produces the APP_DATA object.
 """
 import html, json, re, sys, datetime
 
-VERSION = "v1.1.0"
+VERSION = "v1.1.1"
 PATCH = "1.20.1"
-BUILT = datetime.date(2026, 12, 5).isoformat()
+BUILT = datetime.date(2026, 12, 6).isoformat()
 
 MONTHS = {m: i for i, m in enumerate(
     ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"])}
@@ -210,7 +210,6 @@ def build_library(lib, core_lines):
     table = next(b for b in blocks if b["t"] == "table" and strip_tags(b["head"][0]) == "Situation")
     core = next(b for b in parse_blocks(core_lines) if b["t"] == "table")
     core_by_name = {strip_tags(r[0]): r for r in core["rows"]}
-    ma_note = next(strip_tags(b["h"]) for b in blocks if b["t"] == "p" and "Mass Assault adjustments" in b["h"])
     ma_note = next(b["h"] for b in blocks if b["t"] == "p" and "Mass Assault adjustments" in b["h"])
     intro = next(b["h"] for b in blocks if b["t"] == "p")
     sits = []
