@@ -10,11 +10,12 @@ A guide folder holds guide.md (content, see engine/FORMAT.md) and guide.json
 (title, years, screens, trackers). The engine itself never names a country.
 The build stops with a list of problems if any id, link or date is wrong.
 """
-import argparse, html, json, pathlib, re, sys
+import argparse, copy, html, json, pathlib, re, sys
 
-ENGINE_VERSION = "v2.0.0"
+ENGINE_VERSION = "v2.1.0"
 ENGINE = pathlib.Path(__file__).resolve().parent
 SIZE_BUDGET = 350 * 1024
+KEEP_VERSIONS = 5  # archived builds kept per guide in versions/<id>/
 
 MONTHS = {m: i for i, m in enumerate(
     ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"])}
@@ -409,6 +410,7 @@ class Guide:
         data["plan"] = {k: v["plan"] for k, v in self.tracked.items() if v["plan"] is not None}
         data["branches"] = {g: {"title": b["title"], "options": b["options"]} for g, b in m.get("branches", {}).items()}
         data["trackers"] = self.trackers()
+        data["pause"] = [self.inline(x) for x in m.get("pause", [])]
         return data
 
     def trackers(self):
@@ -494,15 +496,41 @@ def build_guide(folder, out=None):
     if size > SIZE_BUDGET:
         print("Build failed: %s is %d KB, over the %d KB budget" % (folder, size // 1024, SIZE_BUDGET // 1024), file=sys.stderr)
         return None
+    default_out = out is None
     out = pathlib.Path(out) if out else ENGINE.parent / g.meta["output"]
     out.write_text(page, encoding="utf-8")
+    if default_out:
+        archive(data, g.meta["output"])
+    folder = ENGINE.parent / "versions" / g.meta["id"]
+    older = [{"version": "v%d.%d.%d" % version_key(f), "file": f.relative_to(ENGINE.parent).as_posix()}
+             for f in sorted(folder.glob("*.html"), key=version_key, reverse=True) if "v%d.%d.%d" % version_key(f) != g.meta["version"]]
     unv = json.dumps(data, ensure_ascii=False).count('class=\\"unv\\"')
     print("%s %s: %d sections, %d phases, %d decisions, %d steps, %d tracked items, %d unverified cells, %d KB -> %s" % (
         g.meta["id"], g.meta["version"], len(data["sections"]), len(data["phases"]), len(data["decisions"]),
         sum(len(x["items"]) for x in data["checklist"]), len(g.tracked), unv, size // 1024, out))
     m = data["meta"]
     return {"id": m["id"], "title": m["title"], "subtitle": m["subtitle"], "version": m["version"], "patch": m["patch"],
-            "storage": m["storage"], "file": g.meta["output"], "total": len(g.tracked)}
+            "storage": m["storage"], "file": g.meta["output"], "total": len(g.tracked), "older": older}
+
+
+def version_key(path):
+    """'ussr-v1.2.10.html' -> (1, 2, 10), so archives sort by version, not by name."""
+    m = re.search(r"-v(\d+)\.(\d+)\.(\d+)\.html$", path.name)
+    return tuple(int(x) for x in m.groups()) if m else (0, 0, 0)
+
+
+def archive(data, output, root=None):
+    """Keep a copy of this build in versions/<id>/ and only the newest KEEP_VERSIONS there.
+    An archived copy saves progress under its own key, so opening it never touches the current run."""
+    m = data["meta"]
+    folder = pathlib.Path(root or ENGINE.parent) / "versions" / m["id"]
+    folder.mkdir(parents=True, exist_ok=True)
+    old = copy.deepcopy(data)
+    old["meta"].update(storage=m["storage"] + "@" + m["version"], hub="../../" + m["hub"], archived=True)
+    old["meta"].pop("legacy", None)
+    (folder / ("%s-%s.html" % (pathlib.Path(output).stem, m["version"]))).write_text(render(old), encoding="utf-8")
+    for stale in sorted(folder.glob("*.html"), key=version_key)[:-KEEP_VERSIONS]:
+        stale.unlink()
 
 
 def render_hub(guides):

@@ -13,7 +13,7 @@ class ParseRange(unittest.TestCase):
         y = lambda yr, m: yr * 12 + m
         cases = {"~Sep 1936": [y(1936, 8)] * 2, "1938": [y(1938, 0), y(1938, 11)], "Late 1940": [y(1940, 8), y(1940, 11)],
                  "Early 1945": [y(1945, 0), y(1945, 3)], "Jun 1941 – 1943": [y(1941, 5), y(1943, 11)],
-                 "Aug–Sep 1939": [y(1939, 7), y(1939, 8)], "Every 180 days": None}
+                 "Aug–Sep 1939": [y(1939, 7), y(1939, 8)], "14 Jun 1938": [y(1938, 5)] * 2, "Every 180 days": None}
         for text, want in cases.items():
             self.assertEqual(build.parse_range(text), want, text)
 
@@ -37,6 +37,28 @@ class EveryGuide(unittest.TestCase):
         for folder in GUIDES:
             with self.subTest(guide=folder.name):
                 self.assertEqual(build.render(build.Guide(folder).build()), build.render(build.Guide(folder).build()))
+
+
+class Archive(unittest.TestCase):
+    def test_keeps_last_five_by_version_with_own_storage(self):
+        root = pathlib.Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, root)
+        data = build.Guide(GUIDES[0]).build()
+        for v in ["v1.2.9", "v1.2.10", "v1.3.0", "v1.0.0", "v1.1.0", "v1.2.0"]:
+            d = json.loads(json.dumps(data))
+            d["meta"]["version"] = v
+            build.archive(d, "g.html", root)
+        folder = root / "versions" / data["meta"]["id"]
+        kept = sorted(p.name for p in folder.glob("*.html"))
+        self.assertEqual(kept, ["g-v1.1.0.html", "g-v1.2.0.html", "g-v1.2.10.html", "g-v1.2.9.html", "g-v1.3.0.html"])
+        page = (folder / "g-v1.3.0.html").read_text(encoding="utf-8")
+        self.assertIn('"storage":"%s@v1.3.0"' % data["meta"]["storage"], page)
+        self.assertIn('"archived":true', page)
+        self.assertNotIn('"legacy":', page)
+
+    def test_pause_list(self):
+        data = build.Guide(ROOT / "guides" / "ussr").build()
+        self.assertTrue(data["pause"])
 
 
 class Validation(unittest.TestCase):

@@ -19,7 +19,7 @@ Keep the Quick Reference Card open while you play, then work down one phase tabl
 
 ## Full Playthrough: Step by Step {#steps}
 
-Tick each step as you do it. Details for each one are in the phase sections below.
+Details for each step are in the phase sections below.
 
 ### 1936: Industry and the road to the purge
 

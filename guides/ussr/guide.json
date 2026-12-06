@@ -3,7 +3,7 @@
  "title": "USSR 1936 Campaign Companion",
  "shortTitle": "USSR 1936 Companion",
  "subtitle": "Stalin · historical path · Mass Assault · Regular · Ironman",
- "version": "v1.2.1",
+ "version": "v1.3.0",
  "patch": "1.20.1",
  "built": "2026-12-06",
  "years": [
@@ -418,5 +418,16 @@
    "defense-7-3": "line-infrastructure-upgrades-in",
    "defense-7-4": "line-railway-guns-and-trains-in"
   }
- }
+ },
+ "pause": [
+  "Research: every slot is researching something",
+  "Production: new equipment has lines, and no line is short of factories or resources",
+  "Construction: the queue is full and the right buildings are on top",
+  "Political power: spend it before it reaches the cap",
+  "Trade: resource shortages are covered",
+  "Decisions: anything ready on the Trackers card is used",
+  "Army: templates up to date, training queue running, new divisions deployed",
+  "Fronts: every army has a front line and orders",
+  "Air: every wing has a mission"
+ ]
 }
