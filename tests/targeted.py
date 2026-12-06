@@ -51,11 +51,11 @@ async def main():
             await pg.reload(); await pg.wait_for_timeout(120)
             new = await pg.evaluate("JSON.parse(localStorage.getItem(DATA.meta.storage))")
             meter = next(iter(legacy.get("meters", {})), None)
-            ok = (all(new["ticks"].get(ids[k]) for k in old_ids) and new["date"] == old["date"]
+            ok = (all(new["ticks"].get(ids[k]) == 2 for k in old_ids) and new["date"] == {**old["date"], "d": 1}
                   and new["recent"][0]["id"] == ids[old_ids[0]] and (not meter or new["meters"][meter] == "30"))
             await pg.evaluate(f"location.hash = '#/s/steps'"); await pg.wait_for_timeout(100)
-            shown = await pg.is_checked(f"input[data-ck='{ids[old_ids[0]]}']")
-            out.append((vp, "Old saved progress carried over (ticks, date, recent, meter)", ok and shown, ", ".join(ids[k] for k in old_ids)))
+            shown = await pg.evaluate(f"document.querySelector(\"[data-st='{ids[old_ids[0]]}']\").classList.contains('s2')")
+            out.append((vp, "Old saved progress carried over as done (ticks, date, recent, meter)", ok and shown, ", ".join(ids[k] for k in old_ids)))
         # hub page: lists the guide, shows saved progress, opens it; old index.html#/… links reach the guide
         hub = (ROOT / "index.html").resolve().as_uri()
         if sys.argv[1:] == [] and vp == "desktop":
@@ -65,12 +65,13 @@ async def main():
             await pg.click("#cards a.card"); await pg.wait_for_timeout(150)
             opened = pg.url.startswith(URL)
             await pg.evaluate("location.hash = '#/s/steps'"); await pg.wait_for_timeout(80)
-            await pg.check("input[data-ck]"); await pg.wait_for_timeout(80)
+            for _ in range(2):  # first click starts the step, the second marks it done
+                await pg.click("[data-group] [data-st]"); await pg.wait_for_timeout(80)
             await pg.goto(hub); await pg.wait_for_timeout(80)
             prog = await pg.inner_text("#cards")
             await pg.goto("about:blank"); await pg.goto(hub + "#/s/focus"); await pg.wait_for_timeout(200)
             redirected = pg.url == URL + "#/s/focus"
-            out.append((vp, "Hub page: not started → open guide → '1 of N ticked' → old index.html#/… link lands in the guide",
+            out.append((vp, "Hub page: not started → open guide → '1 of N done' → old index.html#/… link lands in the guide",
                         "Not started" in fresh_txt and opened and "1 of" in prog and "last opened" in prog and redirected, f"opened={opened} redirected={redirected}"))
         await pg.close()
     await b.close()

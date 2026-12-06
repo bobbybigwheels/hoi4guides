@@ -15,7 +15,7 @@ Build one guide: `python3 engine/build.py guides/<id>`. The build stops and list
 | --- | --- | --- |
 | Section | `## Navy Plan: When to Start {#navy}` | Every `##` heading needs an id, and every section must be listed in guide.json |
 | Phase section | `## Phase 2: Sep 1936–Sep 1938 — The Purge Chain {#phase2}` | `Phase N: <dates> — <name>`; the dates drive the Now card |
-| Tracked step | `- [ ] Focus **Heavy Industry** {#hi-1936}` | Needs an id. Never change an id once released: saved progress is keyed by it |
+| Tracked step | `- [ ] Focus **Heavy Industry** {#hi-1936}` | Needs an id. Never change an id once released: saved progress is keyed by it. In the app each one cycles not started → started → done, and both changes are stamped with the in-game date |
 | Tracked table row | `\| 5 {#f-zinovyevite} \| **The Zinovyevite Terrorist Center** \| 35 \| Sep 1936 \|` | First cell ends in an id: the row gets a checkbox. Its label is the second cell; its planned date is the first cell's date (the Done column for the focus table) |
 | Branch | `::: branch latewar allies` … `:::` | Content for one choice of a branch defined in guide.json. Once the player picks, other choices fold away |
 | Step group | `### 1937: Purges 2–3` under the steps section | Starts with a date or date range |
@@ -26,7 +26,7 @@ Build one guide: `python3 engine/build.py guides/<id>`. The build stops and list
 | Timing-critical | `⚠️` in the first two cells of a phase `Date` table row | Shown on the Now card in its window |
 | Unverified | a table cell that is only `?` or says "not yet checked" | Shown as an Unverified badge; the build prints the count |
 
-Dates the parser understands: `~Sep 1936`, `1938`, `Late 1940`, `Early 1945`, `Mid 1943`, `Aug–Sep 1939`, `Jun 1941 – 1943`. Every date must fall inside the guide's years.
+Dates the parser understands: `14 Jun 1938` (the day is shown as written; plans work by month), `~Sep 1936`, `1938`, `Late 1940`, `Early 1945`, `Mid 1943`, `Aug–Sep 1939`, `Jun 1941 – 1943`. Every date must fall inside the guide's years.
 
 ## guide.json
 
@@ -41,8 +41,13 @@ Dates the parser understands: `~Sep 1936`, `1938`, `Late 1940`, `Early 1945`, `M
 | `meters` | Numbers read off the game mapped to advice by zone (`lt` = below, `lte` = up to and including, none = everything above) |
 | `branches` | `{ "latewar": { "title": "Late-war order", "options": { "allies": "Allies first", "asia": "Asia first" } } }` |
 | `trackers` | `cooldown` (`days`: usable again after) or `counter` (`target`), each with `title`, `note` and optional `from` / `until` dates that set when it shows |
+| `pause` | Short lines for the "Every pause" checklist on Home. It clears when the in-game month changes |
 | `legacy` | Old storage key and old-to-new item ids, so progress from an older build carries over |
 
 Screens with `"group": "play"` sit in the Play group on Home; the rest go under Reference.
 
 Roles: `steps` (the checklist), `achievements` (shortcut `a`), `focus` (first table must have Focus, Days and Done columns), `decisions`, `phases` (lists its phase section ids in `phases`), `library`, `setup` (shown in Settings). A screen with `"keyDates": true` feeds its `When` table to the Now card.
+
+## Archived versions
+
+Building a guide to its default output also saves a copy in `versions/<id>/<output>-<version>.html` and keeps only the newest 5 there. An archived copy saves progress under its own key (`hoi4guides/<id>@<version>`), so opening it never changes the current run.

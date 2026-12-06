@@ -29,6 +29,7 @@ a.card.last{border-color:var(--gold)}
 .planned{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
 .planned div{background:var(--panel);border:1px dashed var(--line);border-radius:10px;padding:10px 12px}
 .planned small{display:block;color:var(--muted)}
+.old a{color:var(--gold);margin-right:10px}
 footer{color:var(--muted);font-size:.85em;text-align:center;margin:24px 0 8px}
 </style>
 </head>
@@ -38,6 +39,7 @@ footer{color:var(--muted);font-size:.85em;text-align:center;margin:24px 0 8px}
 <p class="sub">__SUBTITLE__</p>
 <h2>Guides</h2>
 <div class="cards" id="cards"></div>
+<p class="sub old" id="old"></p>
 <h2>Coming later</h2>
 <div class="planned" id="planned"></div>
 <footer>engine __ENGINE__ · built __BUILT__</footer>
@@ -50,12 +52,15 @@ function saved(key) { try { return JSON.parse(localStorage.getItem(key) || "null
 let last = null; try { last = localStorage.getItem("hoi4guides/last"); } catch (e) {}
 document.getElementById("cards").innerHTML = HUB.guides.map(g => {
   const s = saved(g.storage);
-  const ticked = s ? Object.values(s.ticks || {}).filter(Boolean).length : 0;
-  const pct = g.total ? Math.round(100 * Math.min(ticked, g.total) / g.total) : 0;
-  const prog = s && ticked ? `<div class="p">In game: ${MONTHS[s.date.m]} ${s.date.y} · ${ticked} of ${g.total} ticked${g.id === last ? " · last opened" : ""}<div class="bar"><span style="width:${pct}%"></span></div></div>`
+  const vals = s ? Object.values(s.ticks || {}) : [];
+  const done = vals.filter(v => v === true || v === 2).length, doing = vals.filter(v => v === 1).length;
+  const pct = g.total ? Math.round(100 * Math.min(done, g.total) / g.total) : 0;
+  const prog = s && (done || doing) ? `<div class="p">In game: ${s.date.d ? s.date.d + " " : ""}${MONTHS[s.date.m]} ${s.date.y} · ${done} of ${g.total} done${doing ? ` · ${doing} in progress` : ""}${g.id === last ? " · last opened" : ""}<div class="bar"><span style="width:${pct}%"></span></div></div>`
     : `<div class="p">Not started on this device</div>`;
   return `<a class="card${g.id === last ? " last" : ""}" href="${esc(g.file)}"><div class="t">${esc(g.title)}</div><div class="s">${esc(g.subtitle)}</div><div class="s">${esc(g.version)} · patch ${esc(g.patch)}</div>${prog}</a>`;
 }).join("");
+document.getElementById("old").innerHTML = HUB.guides.filter(g => g.older && g.older.length).map(g =>
+  `Earlier ${esc(g.title)} versions (progress kept separately): ${g.older.map(o => `<a href="${esc(o.file)}">${esc(o.version)}</a>`).join("")}`).join("<br>");
 document.getElementById("planned").innerHTML = HUB.planned.map(p => `<div>${esc(p.title)}<small>${esc(p.note)}</small></div>`).join("");
 </script>
 </body>
