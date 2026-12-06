@@ -1,10 +1,10 @@
 # HOI4 Guides
 
-## USSR 1936 Campaign Companion — v1.2.0 (Hearts of Iron IV patch 1.20.1)
+## USSR 1936 Campaign Companion — v1.2.1 (Hearts of Iron IV patch 1.20.1)
 
 An offline, single-file reference app for a Soviet Union 1936 → world-conquest campaign: Stalin, historical focus path, Mass Assault, Regular difficulty, Ironman.
 
-**Open it:** download `index.html` and open it in any browser, or host it (GitHub Pages, Netlify Drop) and open the link on your phone. It needs no internet once loaded.
+**Open it:** `index.html` is the hub page that lists every guide; the USSR guide is `ussr.html`. Download both into one folder and open `index.html` in any browser, or host it (GitHub Pages, Netlify Drop) and open the link on your phone. It needs no internet once loaded.
 
 ### What's inside
 
@@ -24,7 +24,9 @@ One shared engine builds each guide on its own into a single offline HTML file. 
 
 | Path | What it is |
 | --- | --- |
-| `index.html` | The built USSR app (single self-contained file) |
+| `index.html` | The hub page: every guide, its version and your saved progress |
+| `ussr.html` | The built USSR guide (single self-contained file) |
+| `guides/hub.json` | Hub title and the list of planned guides |
 | `guides/ussr/guide.md` | The USSR guide content, edited directly in the repo |
 | `guides/ussr/guide.json` | Title, versions, years, screens in Home order, trackers such as the paranoia helper |
 | `engine/build.py` | Builds one guide and checks every id, link and date (stdlib only) |
@@ -37,7 +39,8 @@ One shared engine builds each guide on its own into a single offline HTML file. 
 ### Rebuild after changing the guide
 
 ```bash
-python3 engine/build.py guides/ussr
+python3 engine/build.py --all          # every guide plus the hub page
+python3 engine/build.py guides/ussr    # just the USSR guide
 ```
 
 Bump `version` in `guides/ussr/guide.json` for each release: `v1.1.x` for fixes, `v1.2.0` for new guide content. Every tracked step needs a `{#id}`; never change an id once released, because saved progress is keyed by it.
@@ -51,7 +54,7 @@ python3 tests/targeted.py            # about 10 seconds
 python3 tests/clickthrough.py        # about 10 minutes: clicks every link on every screen
 ```
 
-To use a Chromium that is already installed instead of `playwright install`, set `PW_CHROMIUM` to its path, for example `PW_CHROMIUM=/opt/pw-browsers/chromium python3 tests/targeted.py`. Both UI tests take an optional path to a built file; the default is `index.html`.
+To use a Chromium that is already installed instead of `playwright install`, set `PW_CHROMIUM` to its path, for example `PW_CHROMIUM=/opt/pw-browsers/chromium python3 tests/targeted.py`. Both UI tests take an optional path to a built guide; the default is `ussr.html`.
 
 ### Known gaps
 
