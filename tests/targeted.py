@@ -2,7 +2,7 @@ import asyncio, json, os, sys
 from playwright.async_api import async_playwright
 import pathlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-URL = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else ROOT / "index.html").resolve().as_uri()
+URL = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else ROOT / "ussr.html").resolve().as_uri()
 async def fresh(pg, route):
     await pg.goto(URL + "#/"); await pg.evaluate("sessionStorage.clear(); localStorage.clear()")
     await pg.goto(URL + "#/"); await pg.reload(); await pg.wait_for_timeout(80)
@@ -56,6 +56,22 @@ async def main():
             await pg.evaluate(f"location.hash = '#/s/steps'"); await pg.wait_for_timeout(100)
             shown = await pg.is_checked(f"input[data-ck='{ids[old_ids[0]]}']")
             out.append((vp, "Old saved progress carried over (ticks, date, recent, meter)", ok and shown, ", ".join(ids[k] for k in old_ids)))
+        # hub page: lists the guide, shows saved progress, opens it; old index.html#/… links reach the guide
+        hub = (ROOT / "index.html").resolve().as_uri()
+        if sys.argv[1:] == [] and vp == "desktop":
+            await pg.goto(URL + "#/"); await pg.evaluate("localStorage.clear()")
+            await pg.goto(hub); await pg.wait_for_timeout(80)
+            fresh_txt = await pg.inner_text("#cards")
+            await pg.click("#cards a.card"); await pg.wait_for_timeout(150)
+            opened = pg.url.startswith(URL)
+            await pg.evaluate("location.hash = '#/s/steps'"); await pg.wait_for_timeout(80)
+            await pg.check("input[data-ck]"); await pg.wait_for_timeout(80)
+            await pg.goto(hub); await pg.wait_for_timeout(80)
+            prog = await pg.inner_text("#cards")
+            await pg.goto("about:blank"); await pg.goto(hub + "#/s/focus"); await pg.wait_for_timeout(200)
+            redirected = pg.url == URL + "#/s/focus"
+            out.append((vp, "Hub page: not started → open guide → '1 of N ticked' → old index.html#/… link lands in the guide",
+                        "Not started" in fresh_txt and opened and "1 of" in prog and "last opened" in prog and redirected, f"opened={opened} redirected={redirected}"))
         await pg.close()
     await b.close()
   for o in out: print(("OK  " if o[2] else "XX  ")+o[0]+" | "+o[1]+" | "+o[3])

@@ -3,14 +3,14 @@
  "title": "USSR 1936 Campaign Companion",
  "shortTitle": "USSR 1936 Companion",
  "subtitle": "Stalin · historical path · Mass Assault · Regular · Ironman",
- "version": "v1.2.0",
+ "version": "v1.2.1",
  "patch": "1.20.1",
  "built": "2026-12-06",
  "years": [
   1936,
   1948
  ],
- "output": "index.html",
+ "output": "ussr.html",
  "screens": [
   {
    "id": "steps",

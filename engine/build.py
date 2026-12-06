@@ -2,7 +2,8 @@
 """Build one HOI4 guide into a single, self-contained, offline HTML app.
 
 Usage:
-    python3 engine/build.py guides/ussr            # writes the output named in guide.json
+    python3 engine/build.py --all                  # every guide plus the hub page (index.html)
+    python3 engine/build.py guides/ussr            # one guide, to the output named in guide.json
     python3 engine/build.py guides/ussr -o out.html
 
 A guide folder holds guide.md (content, see engine/FORMAT.md) and guide.json
@@ -349,6 +350,7 @@ class Guide:
                 "engine": ENGINE_VERSION, "sections": [], "phases": [], "decisions": [], "decisionsIntro": [],
                 "checklist": [], "focusPlan": [], "timeline": [], "setup": [], "meters": self.meters(), "roles": {}}
         data["meta"]["storage"] = "hoi4guides/" + m["id"]
+        data["meta"]["hub"] = "index.html"
         if "legacy" in m:
             data["meta"]["legacy"] = m["legacy"]
         key_dates = []
@@ -478,30 +480,62 @@ def render(data):
     return page.replace("/*__JS__*/", app_js)
 
 
-def main(argv=None):
-    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("guide", help="guide folder, e.g. guides/ussr")
-    ap.add_argument("-o", "--out", help="output file (default: 'output' in guide.json)")
-    args = ap.parse_args(argv)
-    g = Guide(args.guide)
+def build_guide(folder, out=None):
+    """Build one guide; return its hub entry, or None when the build failed."""
+    g = Guide(folder)
     data = g.build()
     if g.errors:
-        print("Build failed: %d problem(s) in %s" % (len(g.errors), args.guide), file=sys.stderr)
+        print("Build failed: %d problem(s) in %s" % (len(g.errors), folder), file=sys.stderr)
         for e in g.errors:
             print("  - " + e, file=sys.stderr)
-        return 1
+        return None
     page = render(data)
     size = len(page.encode("utf-8"))
     if size > SIZE_BUDGET:
-        print("Build failed: %d KB is over the %d KB budget" % (size // 1024, SIZE_BUDGET // 1024), file=sys.stderr)
-        return 1
-    out = pathlib.Path(args.out) if args.out else ENGINE.parent / g.meta["output"]
+        print("Build failed: %s is %d KB, over the %d KB budget" % (folder, size // 1024, SIZE_BUDGET // 1024), file=sys.stderr)
+        return None
+    out = pathlib.Path(out) if out else ENGINE.parent / g.meta["output"]
     out.write_text(page, encoding="utf-8")
     unv = json.dumps(data, ensure_ascii=False).count('class=\\"unv\\"')
-    print("%s %s: %d sections, %d phases, %d decisions, %d steps, %d focuses, %d timeline items, %d unverified cells, %d KB -> %s" % (
+    print("%s %s: %d sections, %d phases, %d decisions, %d steps, %d tracked items, %d unverified cells, %d KB -> %s" % (
         g.meta["id"], g.meta["version"], len(data["sections"]), len(data["phases"]), len(data["decisions"]),
-        sum(len(x["items"]) for x in data["checklist"]), len(data["focusPlan"]), len(data["timeline"]), unv, size // 1024, out))
-    return 0
+        sum(len(x["items"]) for x in data["checklist"]), len(g.tracked), unv, size // 1024, out))
+    m = data["meta"]
+    return {"id": m["id"], "title": m["title"], "subtitle": m["subtitle"], "version": m["version"], "patch": m["patch"],
+            "storage": m["storage"], "file": g.meta["output"], "total": len(g.tracked)}
+
+
+def render_hub(guides):
+    """The hub page lists every built guide (and the planned ones) from guides/hub.json."""
+    cfg = json.loads((ENGINE.parent / "guides" / "hub.json").read_text(encoding="utf-8"))
+    legacy = next((g["file"] for g in guides if g["id"] == cfg.get("legacyGuide")), None)
+    built = max(json.loads((ENGINE.parent / "guides" / g["id"] / "guide.json").read_text(encoding="utf-8"))["built"] for g in guides)
+    data = json.dumps({"guides": guides, "planned": cfg.get("planned", [])}, ensure_ascii=False).replace("</", "<\\/")
+    page = (ENGINE / "hub.html").read_text(encoding="utf-8")
+    for k, v in (("__TITLE__", html.escape(cfg["title"])), ("__SUBTITLE__", html.escape(cfg["subtitle"])),
+                 ("__ENGINE__", ENGINE_VERSION), ("__BUILT__", built)):
+        page = page.replace(k, v)
+    page = page.replace("/*__HUB__*/null", data).replace("/*__LEGACY__*/null", json.dumps(legacy))
+    out = ENGINE.parent / cfg["output"]
+    out.write_text(page, encoding="utf-8")
+    print("hub: %d guide(s) -> %s" % (len(guides), out))
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("guide", nargs="?", help="guide folder, e.g. guides/ussr")
+    ap.add_argument("-o", "--out", help="output file (default: 'output' in guide.json)")
+    ap.add_argument("--all", action="store_true", help="build every guide in guides/ and the hub page")
+    args = ap.parse_args(argv)
+    if args.all:
+        entries = [build_guide(f.parent) for f in sorted((ENGINE.parent / "guides").glob("*/guide.json"))]
+        if None in entries:
+            return 1
+        render_hub(entries)
+        return 0
+    if not args.guide:
+        ap.error("name a guide folder, or use --all")
+    return 0 if build_guide(args.guide, args.out) else 1
 
 
 if __name__ == "__main__":
