@@ -1,15 +1,6 @@
 {
- "title": "HOI4 Campaign Companions",
- "subtitle": "Live-play guides for Hearts of Iron IV, patch 1.20.1. Pick a guide; progress is saved separately for each one on this device.",
+ "title": "USSR 1936 Tracker",
  "output": "index.html",
- "legacyGuide": "ussr",
- "planned": [
-  {"title": "General HOI4 guide", "note": "Basics, shared templates and the run rules"},
-  {"title": "Germany", "note": "Next country guide"},
-  {"title": "United Kingdom", "note": "Planned"},
-  {"title": "United States", "note": "Planned"},
-  {"title": "Japan", "note": "Planned"},
-  {"title": "Italy", "note": "Planned"},
-  {"title": "France", "note": "Planned"}
- ]
+ "app": "ussr.html",
+ "legacyGuide": "ussr-guide.html"
 }

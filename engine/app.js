@@ -372,7 +372,7 @@ function homeScreen() {
     + `<a class="navbtn" href="#/log"><span class="t">Campaign Log</span><span class="s">What you did when, against the plan</span></a>`;
   const ref = DATA.sections.filter(s => s.group !== "play").map(btn).join("");
   return { crumbs: [], html: `<h2 tabindex="-1">${esc(META.title)}</h2>
-    <p class="sub">${esc(META.subtitle)} · <a class="dl" href="${META.hub}">All guides</a></p>
+    <p class="sub">${esc(META.subtitle)} · <a class="dl" href="${META.hub}">Back to the tracker</a></p>
     <div class="hometop">${nowCard()}<div class="side"><div class="card"><h4>Search</h4>${searchBox()}</div>${meterCards()}${trackerCard()}${pauseCard()}</div></div>
     <h3 class="gh">Play</h3><div class="grid">${play}</div>
     <details class="refgrp"${state.refOpen ? " open" : ""}><summary><h3 class="gh">Reference</h3></summary><div class="grid">${ref}</div></details>` };
