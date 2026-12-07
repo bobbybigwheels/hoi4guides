@@ -2,66 +2,17 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
 <title>__TITLE__</title>
 <script>
-/* Links made before the hub existed pointed at index.html#/<screen>: send them to the guide that used to live here. */
-(function () { var g = /*__LEGACY__*/null; if (g && /^#\/./.test(location.hash)) location.replace(g + location.hash); })();
+/* index.html opens the app. Links made before the tracker existed (index.html#/<screen>) open the full guide. */
+(function () {
+  var app = /*__APP__*/null, guide = /*__LEGACY__*/null;
+  location.replace(/^#\/./.test(location.hash) ? guide + location.hash : app);
+})();
 </script>
-<style>
-:root{--bg:#1a1b1e;--panel:#24262a;--panel2:#2d3035;--line:#3b3f45;--text:#ece8df;--muted:#a8a396;--red:#B22222;--red2:#8e1b1b;--gold:#D4A017;--green:#5aa469}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-header{border-bottom:2px solid var(--red);padding:14px 16px;background:#111214}
-header h1{margin:0;font-size:1.35em}
-main{max-width:980px;margin:0 auto;padding:16px}
-.sub{color:var(--muted)}
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;margin:12px 0 24px}
-a.card{display:block;text-decoration:none;color:var(--text);background:linear-gradient(180deg,var(--red),var(--red2));border-radius:10px;padding:14px 16px;border:2px solid transparent}
-a.card:hover,a.card:focus{border-color:var(--gold);outline:none}
-a.card.last{border-color:var(--gold)}
-.card .t{font-weight:700;font-size:1.1em}
-.card .s{font-size:.9em;opacity:.9}
-.card .p{margin-top:10px;font-size:.9em}
-.bar{height:6px;background:rgba(0,0,0,.35);border-radius:3px;margin-top:6px;overflow:hidden}
-.bar span{display:block;height:100%;background:var(--gold)}
-.planned{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
-.planned div{background:var(--panel);border:1px dashed var(--line);border-radius:10px;padding:10px 12px}
-.planned small{display:block;color:var(--muted)}
-.old a{color:var(--gold);margin-right:10px}
-footer{color:var(--muted);font-size:.85em;text-align:center;margin:24px 0 8px}
-</style>
+<style>body{margin:0;background:#1a1b1e;color:#ece8df;font:16px/1.5 system-ui,sans-serif;padding:24px}a{color:#D4A017}</style>
 </head>
-<body>
-<header><h1>__TITLE__</h1></header>
-<main>
-<p class="sub">__SUBTITLE__</p>
-<h2>Guides</h2>
-<div class="cards" id="cards"></div>
-<p class="sub old" id="old"></p>
-<h2>Coming later</h2>
-<div class="planned" id="planned"></div>
-<footer>engine __ENGINE__ · built __BUILT__</footer>
-</main>
-<script>
-const HUB = /*__HUB__*/null;
-const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
-function saved(key) { try { return JSON.parse(localStorage.getItem(key) || "null"); } catch (e) { return null; } }
-let last = null; try { last = localStorage.getItem("hoi4guides/last"); } catch (e) {}
-document.getElementById("cards").innerHTML = HUB.guides.map(g => {
-  const s = saved(g.storage);
-  const vals = s ? Object.values(s.ticks || {}) : [];
-  const done = vals.filter(v => v === true || v === 2).length, doing = vals.filter(v => v === 1).length;
-  const pct = g.total ? Math.round(100 * Math.min(done, g.total) / g.total) : 0;
-  const prog = s && (done || doing) ? `<div class="p">In game: ${s.date.d ? s.date.d + " " : ""}${MONTHS[s.date.m]} ${s.date.y} · ${done} of ${g.total} done${doing ? ` · ${doing} in progress` : ""}${g.id === last ? " · last opened" : ""}<div class="bar"><span style="width:${pct}%"></span></div></div>`
-    : `<div class="p">Not started on this device</div>`;
-  return `<a class="card${g.id === last ? " last" : ""}" href="${esc(g.file)}"><div class="t">${esc(g.title)}</div><div class="s">${esc(g.subtitle)}</div><div class="s">${esc(g.version)} · patch ${esc(g.patch)}</div>${prog}</a>`;
-}).join("");
-document.getElementById("old").innerHTML = HUB.guides.filter(g => g.older && g.older.length).map(g =>
-  `Earlier ${esc(g.title)} versions (progress kept separately): ${g.older.map(o => `<a href="${esc(o.file)}">${esc(o.version)}</a>`).join("")}`).join("<br>");
-document.getElementById("planned").innerHTML = HUB.planned.map(p => `<div>${esc(p.title)}<small>${esc(p.note)}</small></div>`).join("");
-</script>
-</body>
+<body><p><a href="__APP_HREF__">Open __TITLE__</a></p></body>
 </html>

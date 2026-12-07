@@ -61,6 +61,40 @@ class Archive(unittest.TestCase):
         self.assertTrue(data["pause"])
 
 
+class Tracker(unittest.TestCase):
+    def setUp(self):
+        self.tmp = pathlib.Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, self.tmp)
+        shutil.copytree(ROOT / "guides" / "ussr", self.tmp / "guides" / "ussr")
+
+    def build(self, edit=None):
+        f = self.tmp / "guides" / "ussr" / "tracker.json"
+        if edit:
+            cfg = json.loads(f.read_text(encoding="utf-8"))
+            edit(cfg)
+            f.write_text(json.dumps(cfg), encoding="utf-8")
+        return build.build_tracker(self.tmp / "guides" / "ussr", self.tmp)
+
+    def test_builds_from_the_guide(self):
+        data = self.build()
+        self.assertIsNotNone(data)
+        self.assertEqual(data["meta"]["slots"], 3)
+        self.assertEqual(data["focus"][0]["t"], "Heavy Industry")
+        self.assertEqual([f["t"] for f in data["focus"] if f["slot"]], ["The USSR Academy of Sciences", "Leningrad Polytechnical Institute"])
+        chain = [f["t"] for f in data["focus"] if f["id"].startswith("f-wait-1-")]
+        self.assertEqual(chain, ["Secure the Administration", "Socialism in One Country", "The Collectivization Process"])
+        ids = [x["id"] for col in ("focus", "pp", "research", "objectives") for x in data[col]]
+        self.assertEqual(len(ids), len(set(ids)))
+        self.assertTrue((self.tmp / "ussr.html").exists())
+        self.assertTrue(list((self.tmp / "versions" / "ussr").glob("ussr-v*.html")))
+
+    def test_every_item_is_quoted_from_the_guide(self):
+        self.assertIsNone(self.build(lambda c: c["pp"].append({"id": "pp-x", "t": "Invented advisor", "d": "1936"})))
+
+    def test_duplicate_id(self):
+        self.assertIsNone(self.build(lambda c: c["research"].append(dict(c["research"][0]))))
+
+
 class Validation(unittest.TestCase):
     def broken(self, edit):
         tmp = pathlib.Path(tempfile.mkdtemp())

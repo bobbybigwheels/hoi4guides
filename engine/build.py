@@ -2,7 +2,7 @@
 """Build one HOI4 guide into a single, self-contained, offline HTML app.
 
 Usage:
-    python3 engine/build.py --all                  # every guide plus the hub page (index.html)
+    python3 engine/build.py --all                  # every guide, its tracker (the app's main page) and index.html
     python3 engine/build.py guides/ussr            # one guide, to the output named in guide.json
     python3 engine/build.py guides/ussr -o out.html
 
@@ -499,18 +499,15 @@ def build_guide(folder, out=None):
     default_out = out is None
     out = pathlib.Path(out) if out else ENGINE.parent / g.meta["output"]
     out.write_text(page, encoding="utf-8")
-    if default_out:
+    if default_out and g.meta.get("archive", True):
         archive(data, g.meta["output"])
-    folder = ENGINE.parent / "versions" / g.meta["id"]
-    older = [{"version": "v%d.%d.%d" % version_key(f), "file": f.relative_to(ENGINE.parent).as_posix()}
-             for f in sorted(folder.glob("*.html"), key=version_key, reverse=True) if "v%d.%d.%d" % version_key(f) != g.meta["version"]]
     unv = json.dumps(data, ensure_ascii=False).count('class=\\"unv\\"')
     print("%s %s: %d sections, %d phases, %d decisions, %d steps, %d tracked items, %d unverified cells, %d KB -> %s" % (
         g.meta["id"], g.meta["version"], len(data["sections"]), len(data["phases"]), len(data["decisions"]),
         sum(len(x["items"]) for x in data["checklist"]), len(g.tracked), unv, size // 1024, out))
     m = data["meta"]
     return {"id": m["id"], "title": m["title"], "subtitle": m["subtitle"], "version": m["version"], "patch": m["patch"],
-            "storage": m["storage"], "file": g.meta["output"], "total": len(g.tracked), "older": older}
+            "storage": m["storage"], "file": g.meta["output"], "total": len(g.tracked)}
 
 
 def version_key(path):
@@ -519,47 +516,137 @@ def version_key(path):
     return tuple(int(x) for x in m.groups()) if m else (0, 0, 0)
 
 
-def archive(data, output, root=None):
-    """Keep a copy of this build in versions/<id>/ and only the newest KEEP_VERSIONS there.
-    An archived copy saves progress under its own key, so opening it never touches the current run."""
-    m = data["meta"]
-    folder = pathlib.Path(root or ENGINE.parent) / "versions" / m["id"]
+def archive_page(gid, stem, version, page, root=None):
+    """Keep a copy of a build in versions/<id>/ and only the newest KEEP_VERSIONS there."""
+    folder = pathlib.Path(root or ENGINE.parent) / "versions" / gid
     folder.mkdir(parents=True, exist_ok=True)
-    old = copy.deepcopy(data)
-    old["meta"].update(storage=m["storage"] + "@" + m["version"], hub="../../" + m["hub"], archived=True)
-    old["meta"].pop("legacy", None)
-    (folder / ("%s-%s.html" % (pathlib.Path(output).stem, m["version"]))).write_text(render(old), encoding="utf-8")
+    (folder / ("%s-%s.html" % (stem, version))).write_text(page, encoding="utf-8")
     for stale in sorted(folder.glob("*.html"), key=version_key)[:-KEEP_VERSIONS]:
         stale.unlink()
 
 
-def render_hub(guides):
-    """The hub page lists every built guide (and the planned ones) from guides/hub.json."""
-    cfg = json.loads((ENGINE.parent / "guides" / "hub.json").read_text(encoding="utf-8"))
-    legacy = next((g["file"] for g in guides if g["id"] == cfg.get("legacyGuide")), None)
-    built = max(json.loads((ENGINE.parent / "guides" / g["id"] / "guide.json").read_text(encoding="utf-8"))["built"] for g in guides)
-    data = json.dumps({"guides": guides, "planned": cfg.get("planned", [])}, ensure_ascii=False).replace("</", "<\\/")
-    page = (ENGINE / "hub.html").read_text(encoding="utf-8")
-    for k, v in (("__TITLE__", html.escape(cfg["title"])), ("__SUBTITLE__", html.escape(cfg["subtitle"])),
-                 ("__ENGINE__", ENGINE_VERSION), ("__BUILT__", built)):
+def archive(data, output, root=None):
+    """Archive a guide build. The copy saves progress under its own key, so opening it never touches the current run."""
+    m = data["meta"]
+    old = copy.deepcopy(data)
+    old["meta"].update(storage=m["storage"] + "@" + m["version"], hub="../../" + m["hub"], archived=True)
+    old["meta"].pop("legacy", None)
+    archive_page(m["id"], pathlib.Path(output).stem, m["version"], render(old), root)
+
+
+# ---- the Rolodex tracker: the USSR app's main screen ------------------------------------------
+NORM = [(re.compile(r"\[([^\]]+)\]\([^)]+\)"), r"\1"), (re.compile(r"[*\\]"), ""), (re.compile(r"\s+"), " ")]
+
+
+def plain(md):
+    """Guide Markdown as plain text, for checking that every tracker item is quoted from the guide."""
+    for rx, sub in NORM:
+        md = rx.sub(sub, md)
+    return md
+
+
+def split_focuses(plan, slot_names, errors):
+    """One card per focus: the guide's Focus Order rows hold chains ('A → B → C', days '35+70+35')."""
+    out = []
+    for f in plan:
+        parts = [x.strip() for x in f["focus"].split("→")]
+        days = [x.strip() for x in strip_tags(f["days"]).split("+")]
+        wait = re.match(r"<i>Wait (\d) \((\d+) days\):</i>\s*", parts[0])
+        if wait:
+            parts[0] = parts[0][wait.end():]
+        if len(days) != len(parts):
+            errors.append("focus row %s: %d focuses but %d day values" % (f["n"], len(parts), len(days)))
+            continue
+        done = strip_tags(f["done"])
+        for k, (part, d) in enumerate(zip(parts, days)):
+            text = strip_tags(part).strip()
+            m = re.match(r"(.*?)\s*\(([^()]*)\)$", text)
+            title, effect = (m.group(1), m.group(2)) if m else (text, "")
+            notes = [effect] if effect else []
+            if wait:
+                notes.append("fills wait %s (%s days) before the next purge" % wait.groups())
+            last = k == len(parts) - 1
+            out.append({"id": f["id"] + ("" if len(parts) == 1 else "-%d" % (k + 1)), "t": title,
+                        "days": "?" if d == "?" else d, "d": ("~done " if last else "chain done ~") + done,
+                        "n": "; ".join(notes) + ("" if d != "?" else ("; " if notes else "") + "length not yet checked"),
+                        "key": "<b>" in part or title in slot_names, "slot": title in slot_names})
+    for name in slot_names:
+        if not any(x["slot"] for x in out if x["t"] == name):
+            errors.append("slot focus '%s' is not in the Focus Order" % name)
+    return out
+
+
+def build_tracker(folder, root=None):
+    """Build guides/<id>/tracker.json (plus the guide's Focus Order) into the app's main page."""
+    folder = pathlib.Path(folder)
+    cfg = json.loads((folder / "tracker.json").read_text(encoding="utf-8"))
+    g = Guide(folder)
+    gdata = g.build()
+    errors = list(g.errors)
+    text = plain(g.md)
+    data = {"meta": {"title": cfg["title"], "version": cfg["version"], "built": cfg["built"], "patch": g.meta["patch"],
+                     "guideVersion": g.meta["version"], "slots": cfg["researchSlots"],
+                     "storage": "hoi4guides/%s-tracker" % g.meta["id"]},
+            "notes": cfg["notes"], "focus": split_focuses(gdata["focusPlan"], cfg["slotFocuses"], errors)}
+    seen = {x["id"] for x in data["focus"]}
+    for col in ("pp", "research", "objectives"):
+        data[col] = []
+        for it in cfg[col]:
+            if it["id"] in seen:
+                errors.append("tracker id '%s' is used twice" % it["id"])
+            seen.add(it["id"])
+            if plain(it.get("q", it["t"])) not in text:
+                errors.append("%s '%s': quote not found in guide.md: %s" % (col, it["id"], it.get("q", it["t"])))
+            data[col].append({k: it[k] for k in ("id", "t", "d", "n") if k in it})
+    if errors:
+        print("Tracker build failed: %d problem(s)" % len(errors), file=sys.stderr)
+        for e in errors:
+            print("  - " + e, file=sys.stderr)
+        return None
+    out = pathlib.Path(root or ENGINE.parent) / cfg["output"]
+    out.write_text(render_tracker(data, cfg["guide"]), encoding="utf-8")
+    old = copy.deepcopy(data)
+    old["meta"].update(storage=data["meta"]["storage"] + "@" + cfg["version"], archived=True)
+    archive_page(g.meta["id"], pathlib.Path(cfg["output"]).stem, cfg["version"], render_tracker(old, "../../" + cfg["guide"]), root)
+    print("tracker %s: %d focuses, %d PP, %d research, %d objectives -> %s" % (
+        cfg["version"], len(data["focus"]), len(data["pp"]), len(data["research"]), len(data["objectives"]), out))
+    return data
+
+
+def render_tracker(data, guide_href):
+    page = (ENGINE / "tracker.html").read_text(encoding="utf-8")
+    js = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    for k, v in (("__TITLE__", html.escape(data["meta"]["title"])), ("__VERSION__", data["meta"]["version"]),
+                 ("__GUIDE_HREF__", html.escape(guide_href)), ("__GUIDE__", json.dumps(guide_href))):
         page = page.replace(k, v)
-    page = page.replace("/*__HUB__*/null", data).replace("/*__LEGACY__*/null", json.dumps(legacy))
+    return page.replace("/*__DATA__*/null", js)
+
+
+def render_index():
+    """index.html sends visitors to the app; old index.html#/<screen> links go to the full guide."""
+    cfg = json.loads((ENGINE.parent / "guides" / "hub.json").read_text(encoding="utf-8"))
+    page = (ENGINE / "hub.html").read_text(encoding="utf-8")
+    page = page.replace("__TITLE__", html.escape(cfg["title"])).replace("/*__APP__*/null", json.dumps(cfg["app"]))
+    page = page.replace("/*__LEGACY__*/null", json.dumps(cfg["legacyGuide"])).replace("__APP_HREF__", html.escape(cfg["app"]))
     out = ENGINE.parent / cfg["output"]
     out.write_text(page, encoding="utf-8")
-    print("hub: %d guide(s) -> %s" % (len(guides), out))
+    print("index -> %s (opens %s)" % (out, cfg["app"]))
 
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("guide", nargs="?", help="guide folder, e.g. guides/ussr")
     ap.add_argument("-o", "--out", help="output file (default: 'output' in guide.json)")
-    ap.add_argument("--all", action="store_true", help="build every guide in guides/ and the hub page")
+    ap.add_argument("--all", action="store_true", help="build every guide, its tracker and index.html")
     args = ap.parse_args(argv)
     if args.all:
         entries = [build_guide(f.parent) for f in sorted((ENGINE.parent / "guides").glob("*/guide.json"))]
         if None in entries:
             return 1
-        render_hub(entries)
+        for f in sorted((ENGINE.parent / "guides").glob("*/tracker.json")):
+            if not build_tracker(f.parent):
+                return 1
+        render_index()
         return 0
     if not args.guide:
         ap.error("name a guide folder, or use --all")

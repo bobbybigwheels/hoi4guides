@@ -51,3 +51,15 @@ Roles: `steps` (the checklist), `achievements` (shortcut `a`), `focus` (first ta
 ## Archived versions
 
 Building a guide to its default output also saves a copy in `versions/<id>/<output>-<version>.html` and keeps only the newest 5 there. An archived copy saves progress under its own key (`hoi4guides/<id>@<version>`), so opening it never changes the current run.
+
+## tracker.json (the app's main screen)
+
+The tracker shows four ordered lists. Focus is built from the guide's Focus Order table: each chain (`A → B → C`, days `35+70+35`) becomes one card per focus. The other three come from `tracker.json`:
+
+| Key | Meaning |
+| --- | --- |
+| `title`, `version`, `built`, `output`, `guide` | Name, tracker version, build date, output file, and the full guide's file for the Full guide button |
+| `researchSlots` | Research slots at the start of the game |
+| `slotFocuses` | Focus names that each add a research slot when ticked |
+| `notes` | One line under each column |
+| `pp`, `research`, `objectives` | Items in game order: `id` (never change it once released), `t` title, `d` when, `n` optional note, `q` the words from guide.md this item is based on (defaults to `t`). The build fails if `q` isn't found in guide.md |

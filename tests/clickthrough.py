@@ -2,8 +2,8 @@ import asyncio, json, os, sys
 from playwright.async_api import async_playwright
 import pathlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-# Usage: python3 tests/clickthrough.py [built guide file, default ussr.html]
-URL = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else ROOT / "ussr.html").resolve().as_uri()
+# Usage: python3 tests/clickthrough.py [built guide file, default ussr-guide.html]
+URL = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else ROOT / "ussr-guide.html").resolve().as_uri()
 results = []   # (viewport, control, expected, result, ok)
 strip = lambda h: __import__("re").sub(r"<[^>]+>", "", h)
 def rec(vp, control, expected, ok, detail=""):

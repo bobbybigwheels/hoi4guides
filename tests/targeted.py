@@ -2,7 +2,7 @@ import asyncio, json, os, sys
 from playwright.async_api import async_playwright
 import pathlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-URL = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else ROOT / "ussr.html").resolve().as_uri()
+URL = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else ROOT / "ussr-guide.html").resolve().as_uri()
 async def fresh(pg, route):
     await pg.goto(URL + "#/"); await pg.evaluate("sessionStorage.clear(); localStorage.clear()")
     await pg.goto(URL + "#/"); await pg.reload(); await pg.wait_for_timeout(80)
@@ -56,23 +56,20 @@ async def main():
             await pg.evaluate(f"location.hash = '#/s/steps'"); await pg.wait_for_timeout(100)
             shown = await pg.evaluate(f"document.querySelector(\"[data-st='{ids[old_ids[0]]}']\").classList.contains('s2')")
             out.append((vp, "Old saved progress carried over as done (ticks, date, recent, meter)", ok and shown, ", ".join(ids[k] for k in old_ids)))
-        # hub page: lists the guide, shows saved progress, opens it; old index.html#/… links reach the guide
-        hub = (ROOT / "index.html").resolve().as_uri()
+        # index.html opens the tracker; old index.html#/… links land in the full guide; the guide links back
         if sys.argv[1:] == [] and vp == "desktop":
-            await pg.goto(URL + "#/"); await pg.evaluate("localStorage.clear()")
-            await pg.goto(hub); await pg.wait_for_timeout(80)
-            fresh_txt = await pg.inner_text("#cards")
-            await pg.click("#cards a.card"); await pg.wait_for_timeout(150)
-            opened = pg.url.startswith(URL)
-            await pg.evaluate("location.hash = '#/s/steps'"); await pg.wait_for_timeout(80)
-            for _ in range(2):  # first click starts the step, the second marks it done
-                await pg.click("[data-group] [data-st]"); await pg.wait_for_timeout(80)
-            await pg.goto(hub); await pg.wait_for_timeout(80)
-            prog = await pg.inner_text("#cards")
-            await pg.goto("about:blank"); await pg.goto(hub + "#/s/focus"); await pg.wait_for_timeout(200)
-            redirected = pg.url == URL + "#/s/focus"
-            out.append((vp, "Hub page: not started → open guide → '1 of N done' → old index.html#/… link lands in the guide",
-                        "Not started" in fresh_txt and opened and "1 of" in prog and "last opened" in prog and redirected, f"opened={opened} redirected={redirected}"))
+            idx = (ROOT / "index.html").resolve().as_uri(); app = (ROOT / "ussr.html").resolve().as_uri()
+            await pg.goto("about:blank"); await pg.goto(idx); await pg.wait_for_timeout(200)
+            to_app = pg.url == app
+            await pg.goto("about:blank"); await pg.goto(idx + "#/s/focus"); await pg.wait_for_timeout(200)
+            to_guide = pg.url == URL + "#/s/focus"
+            await pg.goto("about:blank"); await pg.goto(app + "#/s/focus"); await pg.wait_for_timeout(200)
+            old_link = pg.url == URL + "#/s/focus"
+            await pg.goto(URL + "#/"); await pg.wait_for_timeout(100)
+            await pg.click("text=Back to the tracker"); await pg.wait_for_timeout(250)
+            back = pg.url == app
+            out.append((vp, "index.html opens the tracker; old #/… links open the full guide; guide links back",
+                        to_app and to_guide and old_link and back, f"app={to_app} guide={to_guide} old={old_link} back={back}"))
         await pg.close()
     await b.close()
   for o in out: print(("OK  " if o[2] else "XX  ")+o[0]+" | "+o[1]+" | "+o[3])
